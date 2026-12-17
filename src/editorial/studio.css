@@ -1,0 +1,64 @@
+@font-face{font-family:Archivo;src:url(/editorial/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+html:has(#editorial){scroll-padding-top:0;scroll-behavior:auto}
+#main:has(#editorial){padding:0;margin:0;overflow:visible}
+#root:has(#editorial){--display:Archivo,Arial,sans-serif;--body:Archivo,Arial,sans-serif}
+#main :is(#reviews,#social,#contact) h2{font-family:Archivo,Arial,sans-serif!important;font-stretch:81%;font-weight:810;letter-spacing:-.04em;text-transform:uppercase}
+#main :is(#reviews,#social,#contact) h2 .pk{color:#ffcf00!important;-webkit-text-fill-color:#ffcf00!important}
+#main :is(#reviews,#social,#contact) :is(.btn,.tag){background:#ffcf00!important;color:black!important;border-color:#ffcf00!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+#root:has(#editorial) .fab-contact:not(:has(.show)){visibility:hidden}
+#root:has(#editorial) .fab-wa{background:#ffcf00;box-shadow:none}
+#root:has(#editorial) .fab-wa::before,#root:has(#editorial) .fab-wa::after{display:none}
+#main :is(#reviews,#contact,#social),#root:has(#editorial) footer{background:#09090a;color:#ddd;font-family:Archivo,Arial,sans-serif;--pk:#ffcf00;--light-gold:#ffcf00}
+#main :is(#reviews,#contact,#social)::before{background:radial-gradient(ellipse at var(--sx,10%) var(--sy,0%),#ffcf0025,transparent 64%)}
+#main :is(#reviews,#contact,#social)::after{height:1px;background:#ffffff24}
+#main :is(#reviews,#contact,#social) :is(h2,h3,h4,label,.score b,.rc b,.map-link,.map-body p,.review-count,.note,.phone-line a,.rc p),#root:has(#editorial) footer :is(b,a,.copy,.fslabel){color:#eee}
+#main :is(#reviews,#contact,#social) h2 .pk{background:none!important;-webkit-text-fill-color:#ffcf00!important}
+#main :is(#reviews,#contact,#social) :is(.fbox,.cbox,.rc,.map-card,.phone-line,.sb){background:radial-gradient(circle at var(--mx,0) var(--my,0),#ffcf0026,transparent 65%),#151416;color:#eee;border:1px solid #ffffff26;box-shadow:none;border-radius:9px}
+#main :is(#reviews,#contact,#social) :is(.fbox,.cbox,.rc,.map-card,.phone-line,.sb):hover{border-color:#ffcf00}
+#main :is(#reviews,#contact) .inp{background:#080809;border:1px solid #ffffff36;color:white}
+#main :is(#reviews,#contact) .inp::placeholder{color:#aaa}
+#main :is(#reviews,#contact) .inp:focus{border-color:#ffcf00;box-shadow:none}
+#main :is(#reviews,#contact,#social) .tag{display:inline-block;width:fit-content;letter-spacing:.16em;padding:4px 10px}
+#main :is(#reviews,#contact) :is(.empty-review-icon,.map-icon){background:#ffcf00;color:black}
+#main :is(#reviews,#contact) .btn{box-shadow:none}
+#main :is(#reviews,#contact) h3{font-weight:650;font-stretch:81%}
+#root:has(#editorial) .ft-nav{border-color:#fff2}
+.media-caption button{color:inherit;background:none;font-size:22px;padding:0 14px;cursor:pointer;border:0;vertical-align:middle}
+#root:has(#editorial) .fab-wa{color:#000!important;background:#ffcf00!important}
+#root:has(#editorial) .fab-wa svg{color:#000}
+#main :is(#reviews,#social,#contact) .btn:hover{background:white!important;color:black!important}
+#main #social .sb:hover{background:#ffcf00;color:#000}
+#main #reviews .rate button.on{color:#ffcf00}
+#main :is(#social,#contact){background:#050505;color:white;overflow:clip;position:relative;padding:clamp(68px,10vw,168px) 0;font-family:Archivo,sans-serif}
+#main :is(#social,#contact)::before{background:radial-gradient(ellipse at var(--sx,40%) var(--sy,50%),#ffcf000f,transparent 60%)}
+#main :is(#social,#contact) .tag{padding:0;background:none!important;color:#ffcf00!important;font:500 clamp(11px,1vw,17px) Archivo;letter-spacing:.16em;text-transform:uppercase;border:none}
+#main :is(#social,#contact) h2{font-size:clamp(50px,7.3vw,140px);font-weight:680;line-height:.95;margin:.28em 0 .65em}
+#main #social .soc{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:7%;text-align:left}
+/* Social: the team photo sits inside a gold ring */
+.social-portraits{height:clamp(320px,39vw,670px);position:relative;isolation:isolate;display:grid;place-items:center}
+.social-ring{width:min(90%,520px);aspect-ratio:1;box-sizing:border-box;padding:14px;border-radius:50%;border:1px solid #ffcf0059;box-shadow:0 0 0 12px #ffffff09,0 0 0 33px #ffcf0009;opacity:0;transform:scale(.92);transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.social-ring img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 14px 50px #000b}
+.in .social-ring{opacity:1;transform:none}
+.in .social-portraits:hover .social-ring{transform:scale(1.025)}
+#main #social .socials{display:grid;gap:0;justify-content:stretch}
+#main #social .socials .sb,#main #contact :is(.map-card,.phone-line,.cbox){background:none;box-shadow:none;border-radius:0;border:0;border-top:1px solid #ffffff45;color:#fff}
+#main #social .socials .sb{display:flex;align-items:center;justify-content:flex-start;gap:18px;width:100%;padding:20px 0;font:480 clamp(18px,2vw,36px) Archivo;letter-spacing:.01em;transition:padding .4s,color .4s}
+#main #social .socials .sb svg{width:26px;height:26px;color:#ffcf00}
+#main #social .socials .sb::before{display:none}
+#main #social .socials .sb::after{content:"→";position:static;background:none;opacity:1;transform:none;color:#ffcf00;margin-left:auto;width:auto;height:auto}
+#main #social .socials .sb:hover{padding-left:12px;color:#ffcf00}
+#main #contact .cn{gap:6%;grid-template-columns:1fr 1fr}
+#main #contact .phone-line{font-size:clamp(18px,2.35vw,42px);padding:18px 0;margin:0}
+#main #contact .phone-line span{color:#ffcf00}
+#main #contact .phone-line b{font-weight:460}
+#main #contact :is(.map-card,.cbox){padding:24px 0}
+#main #contact .cbox .inp{background:none;border:0;border-bottom:1px solid #ffffff49;border-radius:0;padding:14px 0}
+#main #contact .cbox .inp:focus{border-color:#ffcf00}
+#main #contact .cbox .btn{width:fit-content;border-radius:0;letter-spacing:.08em;padding:15px 24px}
+@media(max-width:760px){
+ #main #social .soc,#main #contact .cn{grid-template-columns:1fr;gap:36px}
+ #main #social .social-portraits{height:85vw;max-height:480px}
+ #main #contact .cbox .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.social-ring{transition:none}}

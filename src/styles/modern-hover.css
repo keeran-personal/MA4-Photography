@@ -1,0 +1,48 @@
+/* MA4 interaction polish: no changes to layout or stored content. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #root > header.collection-header :is(.collection-nav a,.collection-menu a,.collection-book),#root #pg .collection-intro .booking-text{transition:color .3s ease,text-decoration-color .3s ease,text-underline-offset .3s ease}
+  #root > header.collection-header :is(.collection-nav a,.collection-menu a,.collection-book):is(:hover,:focus-visible),#root #pg .collection-intro .booking-text:is(:hover,:focus-visible){text-underline-offset:.42em}
+  .collection-menu-toggle span{transition:background-color .25s,scale .3s;transform-origin:right center}
+  .collection-menu-toggle:hover span{scale:.78 1}
+  .collection-menu-toggle:hover span:nth-child(2){scale:1 1}
+  #root #pg .media-tile{overflow:hidden;transition:border-color .3s,box-shadow .35s}
+  #root #pg .media-tile :is(img,video){transition:scale .65s cubic-bezier(.2,.75,.2,1)}
+  #root #pg .media-tile:is(:hover,:focus-visible){box-shadow:0 0 0 2px #ffcf00}
+  #root #pg .media-tile:is(:hover,:focus-visible) :is(img,video){scale:1.075}
+  #root #main #reviews .review-card{transition:background-color .3s,border-color .3s,box-shadow .3s}
+  #root #main #reviews .review-card:hover{box-shadow:inset 4px 0 #ffcf00;background:#fffdf0}
+  #root #main #reviews .review-avatar{transition:rotate .35s cubic-bezier(.2,.75,.2,1)}
+  #root #main #reviews .review-card:hover .review-avatar{rotate:-9deg}
+  #root #main #reviews .rate button{transition:scale .25s,color .25s}
+  #root #main #reviews .rate button:hover{scale:1.12}
+  #root #main #social .socials .sb::after{transition:translate .35s ease}
+  #root #main #social .socials .sb:is(:hover,:focus-visible)::after{translate:5px 0}
+  #root #main #social .socials .sb svg{transition:rotate .35s ease}
+  #root #main #social .socials .sb:is(:hover,:focus-visible) svg{rotate:-10deg}
+  #root #main :is(#reviews,#contact) .inp{transition:border-color .25s,box-shadow .3s}
+  #root #main :is(#reviews,#contact) .inp:focus{box-shadow:inset 0 -2px #ffcf00}
+  #root #main :is(#reviews,#contact) .btn,#root .adm .btn,.event-window .event-send,.book-modal .btn{transition:background-color .3s,color .3s,border-color .3s,translate .3s,box-shadow .3s}
+  #root #main :is(#reviews,#contact) .btn:not(:disabled):is(:hover,:focus-visible),#root .adm .btn:not(:disabled):is(:hover,:focus-visible),.event-window .event-send:not(:disabled):is(:hover,:focus-visible),.book-modal .btn:not(:disabled):is(:hover,:focus-visible){translate:0 -2px;box-shadow:0 3px #ffcf00}
+  #root .adm .cat-row{transition:border-color .3s,box-shadow .35s}
+  #root .adm .cat-row:is(:hover,:focus-visible){box-shadow:inset 0 -4px #ffcf00}
+  #root .adm .cat-go{transition:translate .3s ease}
+  #root .adm .cat-row:is(:hover,:focus-visible) .cat-go{translate:3px -3px}
+  .event-window .event-options button{transition:background-color .3s,border-color .3s}
+  .event-window .event-option-label img{transition:scale .35s ease}
+  .event-window .event-options button:is(:hover,:focus-visible) .event-option-label img{scale:1.06}
+  #finale :is(.fin__nav a,.fin__soc a,.fin__top,.fin__dev a){transition:color .3s,letter-spacing .3s}
+  #finale :is(.fin__nav a,.fin__soc a,.fin__dev a):is(:hover,:focus-visible){color:#ffcf00}
+}
+@media(prefers-reduced-motion:reduce){
+  #root #pg .media-tile :is(img,video),#root #main #reviews :is(.review-card,.review-avatar,.rate button),#root #main #social .socials .sb svg,#root #main #social .socials .sb::after,#root .adm .cat-go,.event-window .event-option-label img{transition:none!important;scale:1;rotate:none;translate:none}
+}
+
+/* A continuous white canvas from the first scene to the footer.
+   Keep form controls, intentional yellow accents and text underlines. */
+html,body,#root{background:#fff;color-scheme:light;margin:0;border:0;box-shadow:none}
+#root #main,#root #editorial,#root #pg,#root #pg .collection,#root #finale.fin,#root #finale.fin--collection{background:#fff;border:0;box-shadow:none}
+#root #main :is(#reviews,#social,#contact){border:0;box-shadow:none}
+#root #main :is(#reviews,#social,#contact)::after{display:none}
+#root > header.collection-header,#root #pg .collection-intro{border:0;box-shadow:none}
+#root #pg .media-tile{border:0;box-shadow:none}
+#root #pg .media-tile:is(:hover,:focus-visible){box-shadow:0 0 0 2px #ffcf00}

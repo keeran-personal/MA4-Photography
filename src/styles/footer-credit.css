@@ -1,0 +1,64 @@
+/* Copyright and developer signature: one responsive row, no background panel. */
+footer .ft-bottom {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  container-type: inline-size;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(4px, 1.5vw, 16px);
+  text-align: left;
+  padding-top: 12px;
+}
+footer .ft-bottom .copy {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: clamp(5px, 2.85cqi, 15px);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+/* Keep the full copyright notice visible on every device. */
+footer .ft-bottom .copy-rights {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: nowrap;
+}
+/* Developer credit: "Developed by" as plain text, "Keeran" as the link to Instagram. */
+footer .footer-developer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .3em;
+  flex: 0 0 auto;
+  margin: 0 0 0 auto;
+  min-height: 44px;
+  font-size: clamp(5px, 2.85cqi, 15px);
+  line-height: 1.4;
+  white-space: nowrap;
+  color: inherit;
+}
+footer .footer-developer a {
+  color: var(--light-gold, #785900);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+  transition: color .25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) {
+  footer .footer-developer a:hover { color: #9a7000; }
+}
+footer .footer-developer a:focus-visible { outline: 2px solid #9a7000; outline-offset: 3px; }
+@media (max-width: 600px) {
+  footer .ft-bottom { padding-top: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  footer .footer-developer a { transition: none; }
+}

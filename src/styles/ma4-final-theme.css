@@ -1,0 +1,162 @@
+/* Final white/yellow/black palette, including the isolated editorial pages. */
+:root{--ma4-yellow:#ffcf00;--ma4-black:#111;--ma4-line:#dedede}
+body,body:has(.adm),body:has(.collection),#root{background:#fff;color:#111}
+#root{--ink:#fff;--sun:#ffcf00;--rule:1px solid #dedede}
+#root #main :is(#reviews,#social,#contact),#root #pg,#root #main{background:#fff;color:#111}
+#root #main :is(#reviews,#social,#contact)::before{background:none}
+#root #main :is(#reviews,#social,#contact)::after{background:#dedede}
+#root #main :is(#reviews,#social,#contact) :is(h2,h3,h4,p,label,b,.score b,.rc b,.map-link,.review-count,.note,.phone-line a,.rc p,.index-line){color:#111}
+#root #main :is(#reviews,#social,#contact) h2 .pk,#root #main #reviews em{color:#111!important;-webkit-text-fill-color:#111!important;background:linear-gradient(transparent 70%,#ffcf00 70%)!important}
+#root #main :is(#reviews,#social,#contact) .tag{background:#ffcf00!important;color:#111!important;padding:5px 10px}
+#root #main :is(#reviews,#contact) :is(.fbox,.cbox,.rc,.map-card,.phone-line),#root #main #social .socials .sb{background:#fff;color:#111;border-color:#dedede;box-shadow:none}
+#root #main :is(#reviews,#contact) .inp{background:white;color:#111;border-color:#bbb;box-shadow:none}
+#root #main :is(#reviews,#contact) .inp::placeholder{color:#666}
+#root #main :is(#reviews,#contact) .inp:focus{border-color:#ffcf00;outline:1px solid #ffcf00}
+#root #main :is(#reviews,#contact) .btn:hover{background:#111!important;color:#ffcf00!important}
+#root #main #social .socials .sb:hover{background:#ffcf00;color:#111;padding-inline:12px}
+#root #main #social .socials .sb svg,#root #main #social .socials .sb::after{color:#111}
+#root #main #social .soc{grid-template-columns:minmax(180px,.7fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+#root #main #social .social-portraits{height:auto;min-height:0;padding:16px}
+#root #main #social .social-ring{width:min(100%,285px);padding:7px;border:2px solid #ffcf00;box-shadow:0 0 0 7px #ffcf002a}
+#root #main #social .social-ring img{box-shadow:none}
+#root #main #reviews .feedback-cover{min-height:0;display:grid;gap:12px;overflow:visible;padding:0 0 12px}
+#root #main #reviews .feedback-cover h2{font-size:clamp(42px,5vw,78px);line-height:1}
+#root #main #reviews .feedback-cover h2 br{display:none}
+#root #main #reviews .feedback-cover h2 .pk{margin-left:.15em}
+#root #main #reviews .review-avatar{background:#ffcf00;color:#111}
+#root #main #reviews .rating-word{color:#111}
+#root #main #reviews .feed-toggle{color:#111;background:#ffcf00;border-color:#ffcf00}
+#root #pg .collection{min-height:100svh;background:white;color:#111;padding-top:clamp(20px,4vw,64px)}
+#root #pg .collection-intro{padding-block:24px;border-bottom:1px solid #dedede}
+#root #pg .collection-intro h1{font-size:clamp(40px,7vw,95px);line-height:1;margin:20px 0 12px;color:#111}
+#root #pg .collection-intro p{color:#444;margin-bottom:18px}
+#root #pg :is(.index-line,.line-action){color:#111;border-color:#ffcf00}
+#root #pg .line-action:hover{background:#ffcf00;color:#111}
+#root #pg .collection-strip h2{color:#111}
+#root #pg .page-empty{color:#555;background:#fff}
+#root #pg .media-tile{background:#fff;border-color:#dedede}
+#root #pg .media-tile:hover{border-color:#ffcf00}
+#root #pg .collection-intro .btn{background:#ffcf00;color:#111;border:1px solid #ffcf00}
+#root #pg .collection-intro .btn:hover{background:#111;color:#ffcf00}
+/* No hero photo on the admin login or home-background card; existing uploads stay manageable. */
+#root .adm{--bg:#fff;--tx:#111;--dk:#111;--pk:#ffcf00;--line:#dedede;background:#fff;color:#111}
+#root .adm::before{background:none}
+#root .adm header.adm-bar{background:#fff;color:#111;border-bottom:2px solid #ffcf00}
+#root .adm :is(.adm-brand,.adm-link,.pw-eye,.cat-back,.adm-review-copy b,.adm-lead,.slot-help,.slot-note,.cat-none,.note,.slot-status,.adm-notice,.cat-more){color:#111}
+#root .adm :is(h1,h2,h3,.pk,em,.index-line,.tag){color:#111}
+#root .adm .pk{background:linear-gradient(transparent 70%,#ffcf00 70%)}
+#root .adm .access{display:grid;grid-template-columns:1fr;min-height:calc(100svh - 76px);padding:30px 16px;background:#fff}
+#root .adm :is(.login-card,.pass-card,.cat-empty,.cat-upload,.adm-review-item,.adm-review-empty){background:white;color:#111;border:1px solid #dedede;box-shadow:none;border-radius:10px}
+#root .adm .login-card{width:min(100%,480px);padding:32px;border-top:4px solid #ffcf00;margin:auto}
+#root .adm .login-card h1{font-size:clamp(36px,5vw,58px)}
+#root .adm .inp{color:#111;background:#fff;border-color:#aaa}
+#root .adm .inp::placeholder{color:#666}
+#root .adm .btn.lt{background:white;color:#111;border-color:#111}
+#root .adm .btn:hover{background:#111!important;color:#ffcf00!important}
+#root .adm .cat-row{background:white;color:#111;border-color:#dedede}
+#root .adm .cat-row:not(:has(.category-cover)):before,#root .adm .cat-head:not(:has(.category-banner)):before{display:none}
+#root .adm .cat-row:not(:has(.category-cover)) :is(h2,.category-index,.cat-row-count,.cat-none,.cat-more){color:#111}
+#root .adm .cat-row:has(.category-cover) :is(h2,.cat-row-count,.cat-none,.cat-more){color:#fff}
+#root .adm .cat-head:not(:has(.category-banner)){background:white;color:#111;border:1px solid #dedede}
+#root .adm .cat-head:has(.category-banner) :is(h1,h2,.cat-back,.slot-help,.slot-note,.adm-lead){color:white}
+#root .adm .cat-row:hover{border-color:#ffcf00}
+#root .adm .cat-go{background:#ffcf00;color:#111}
+/* Booking dialog: package-specific images, white form, yellow buttons. */
+.event-window{--rule:1px solid #dedede;background:white;color:#111;color-scheme:light;border-color:#ffcf00;scrollbar-color:#ffcf00 #fff}
+.event-window :is(h2,label,input,.event-options small,.event-policy,.event-index,.event-options strong,.event-choice strong,.event-error){color:#111}
+.event-window input::placeholder{color:#666}
+.event-window .event-photo{color:white;background:#111}
+.event-window .event-photo img{object-fit:cover;object-position:center}
+.event-window .event-close{background:#fff;color:#111;border:1px solid #111}
+.event-window .event-close:hover,.event-window .event-options button:hover{background:#ffcf00;color:#111}
+.event-window .event-options button:hover :is(b,i){color:#111}
+.event-window .event-send:hover{background:#111;color:#ffcf00}
+.event-option-label{display:flex;align-items:center;gap:12px;min-width:0}
+.event-option-label img{width:52px;height:62px;flex:none;object-fit:cover;object-position:center;border-radius:5px}
+#root:has(#editorial) #finale{background:white;color:#111}
+#root:has(#editorial) #finale :is(.fin__eyebrow,.fin__line,.fin__call,.fin__nav a,.fin__soc a,.fin__top,.fin__base,.fin__dev a){color:#111}
+#root:has(#editorial) #finale .fin__nav a:hover,#root:has(#editorial) #finale .fin__soc a:hover,#root:has(#editorial) #finale .fin__dev a:hover{color:#111;background:#ffcf00}
+#root:has(#editorial) #finale .fin__nav.is-hovering a:not(:hover){color:#777}
+@media(max-width:760px){#root #main #social .soc{grid-template-columns:1fr;gap:22px}#root #main #social .social-ring{width:min(66vw,220px)}.event-option-label{gap:8px}.event-option-label img{width:40px;height:49px}#root .adm .login-card{padding:24px}}
+
+.ma4-opening{background:#fff;color:#111}.opening-meter{color:#111}.opening-track{background:#dedede}.opening-title strong{color:#111;background:transparent}
+
+/* Square text treatments. Keep circular logos, portraits and icon-only controls. */
+:root{--bg:#fff;--pk:#ffcf00;--dk:#111;--tx:#111;--r:0px;--star:#ffcf00}
+:is(h1,h2,h3,h4,h5,h6,p,label,.pk,.tag,.index-line,.line-action,.rating-word,.btn,.inp,.sb,.fab-label,.collection-book,.collection-menu,.event-window,.event-send,.event-options button,.event-option-label,.event-policy,.book-panel,.booking-album-alert,.bk-pkg,.bk-sel,.chips span,.review-card,.empty-review,.review-form,.fbox,.cbox,.map-card,.phone-line,.page-empty,.pkg,.pkg-btn,.svc,.cat-head,.cat-row,.login-card,.pass-card,.cat-empty,.cat-upload,.adm-review-item,.adm-review-empty,.adm-review-delete,.setup-note,.warn,.slot-empty,.cat-go,.active-hero){border-radius:0!important}
+#root #main :is(#reviews,#social,#contact) :is(.tag,.rating-word){background:#ffcf00!important;color:#111!important;-webkit-text-fill-color:#111!important;padding:5px 10px}
+#root #main :is(#reviews,#contact) :is(.btn,.btn.lt),#root .adm .btn,#root #pg .collection-intro .btn,.book-modal .btn{background:#ffcf00!important;color:#111!important;border:1px solid #ffcf00!important;box-shadow:none}
+#root #main :is(#reviews,#contact) .btn:hover:not(:disabled),#root .adm .btn:hover:not(:disabled),#root #pg .collection-intro .btn:hover,.book-modal .btn:hover,.event-window .event-send:hover{background:#111!important;color:#ffcf00!important;border-color:#111!important}
+#root #main :is(#reviews,#social,#contact) :is(h2,h3,h4,p,label,.note,.review-count,.map-link,.phone-line a){color:#111!important}
+#root #main :is(#reviews,#contact) .inp{background:#fff;color:#111;border-color:#aaa}
+#root #main :is(#reviews,#contact) .inp:focus{border-color:#ffcf00}
+#root #main #contact .phone-line span,#root #main #contact .map-link:hover{color:#111}
+#root #main #contact .map-link:hover{background:#ffcf00}
+#root #main #reviews .feed-toggle:hover{background:#111;color:#ffcf00}
+#root #pg .collection :is(h1,h2){color:#111!important}
+#root #pg .collection .line-action:hover,#root #pg .collection .index-line:hover{background:#ffcf00;color:#111}
+#root .adm :is(h1,h2,h3){color:#111!important}
+#root .adm :is(.cat-row:has(.category-cover),.cat-head:has(.category-banner)) :is(h1,h2,h3){color:#fff!important}
+#root .adm .cat-head:has(.category-banner) .pk{color:#111;background:#ffcf00}
+#root .adm :is(.tag,.active-hero,.cat-go){background:#ffcf00;color:#111;border-color:#ffcf00}
+#root .adm .tag{padding:5px 10px}
+#root .adm :is(.adm-review-copy p,.cat-row:not(:has(.category-cover)) .cat-row-count,.slot-empty,.reorder-help){color:#111}
+#root .adm :is(.setup-note,.warn,.slot-empty){background:#fff;color:#111;border-color:#ffcf00}
+#root .adm .adm-review-delete{background:#fff;color:#111;border:1px solid #111}
+#root .adm .adm-review-delete:hover:not(:disabled){background:#ffcf00;color:#111;border-color:#ffcf00}
+#root .adm .thumb{background:#fff;border-color:#dedede}
+#root .adm .thumb :is(.drag-handle,.move-buttons button,.thumb-del){background:#fff;color:#111;border-color:#ffcf00}
+#root #finale :is(.fin__call,.fin__top):hover{background:#ffcf00;color:#111}
+.book-modal .book-panel{background:#fff;color:#111;border:1px solid #ffcf00;box-shadow:none}
+.book-modal .book-panel :is(h3,p,.bk-hint){color:#111}
+.book-modal .bk-check{background:#ffcf00;color:#111}
+.event-window .event-policy{background:#fff7cc;padding:8px 12px;color:#111}
+.event-window input:focus{border-color:#ffcf00}
+.event-window .event-choice button:hover,.event-window .event-ready button:hover{background:#ffcf00;color:#111}
+
+#root #main #reviews :is(.review-card,.empty-review){border:1px solid #dedede;border-left:3px solid #ffcf00;padding:18px;margin-bottom:10px;background:#fff}
+#root #main #reviews .review-author{padding-right:0}
+#root .adm .cat-head:not(:has(.category-banner)){min-height:0;background:#fff;padding:clamp(18px,3vw,32px);border:1px solid #dedede;border-left:4px solid #ffcf00}
+#root .adm .cat-head>div{max-width:100%}
+#root .adm .cat-head h1{margin:0 0 10px;font-size:clamp(30px,5vw,58px);overflow-wrap:anywhere}
+
+
+/* Service navigation and all public booking calls to action are plain text links. */
+#root .collection-header :is(.collection-nav a,.collection-menu a,.collection-book){background:transparent;color:#111;border:0;box-shadow:none;text-decoration:none}
+#root .collection-header :is(.collection-nav a,.collection-menu a,.collection-book):is(:hover,:focus-visible){background:transparent;color:#ffcf00;text-decoration:underline;text-decoration-color:#ffcf00;text-underline-offset:.25em}
+#root .collection-header .collection-nav .collection-book{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em}
+#root #pg .collection-intro .btn,#root #packages .pkg-grid .pkg-wrap .pkg-btn,#root header:not(.collection-header) .hb,#root #hero .hero-btn{background:transparent!important;color:#111!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;transform:none}
+#root #pg .collection-intro .btn:is(:hover,:focus-visible),#root #packages .pkg-grid .pkg-wrap .pkg-btn:is(:hover,:focus-visible),#root header:not(.collection-header) .hb:is(:hover,:focus-visible),#root #hero .hero-btn:is(:hover,:focus-visible){background:transparent!important;color:#ffcf00!important;border:0!important;box-shadow:none!important;text-decoration-color:#ffcf00;transform:none}
+#root #pg .collection-intro .btn::after,#root #packages .pkg-grid .pkg-wrap .pkg-btn::after,#root header:not(.collection-header) .hb::after,#root #hero .hero-btn::after{display:none}
+
+/* Final public navigation and review cards. Keep all gallery/media storage untouched. */
+#root > header.collection-header {background:#fff!important;color:#111!important;border:0;border-bottom:1px solid #dedede;box-shadow:none;}
+#root > header.collection-header :is(.collection-nav,.collection-menu) {background:#fff;color:#111;}
+#root > header.collection-header .collection-menu-toggle {margin-left:0;background:transparent;border:0;box-shadow:none;}
+#root > header.collection-header .collection-menu-toggle span {background:#111;}
+#root > header.collection-header .collection-menu-toggle:hover span {background:#ffcf00;}
+#root > header.collection-header :is(.collection-nav a,.collection-menu a,.collection-book) {background:transparent!important;color:#111;border:0!important;box-shadow:none!important;text-decoration:none;transition:color .2s;}
+#root > header.collection-header .collection-book {text-decoration:underline;text-underline-offset:.25em;}
+#root > header.collection-header :is(.collection-nav a,.collection-menu a,.collection-book):is(:hover,:focus-visible) {background:transparent!important;color:#ffcf00!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;}
+@media(max-width:900px){#root > header.collection-header .collection-nav-right {display:none;}#root > header.collection-header .collection-menu-toggle {margin-left:auto;}}
+#root #pg .collection-intro .booking-text {padding:8px 0;}
+#root #main #reviews .review-feed {background:#fff;border:1px solid #dedede;border-top:3px solid #ffcf00;padding:16px;position:relative;}
+#root #main #reviews .feed-heading {display:flex;align-items:center;gap:8px;min-height:34px;padding:0 44px 12px 0;font-size:11px;font-weight:700;letter-spacing:.12em;border-bottom:1px solid #e5e5e5;margin-bottom:12px;}
+#root #main #reviews .feed-mode {margin-left:auto;color:#666;letter-spacing:0;font-size:11px;font-weight:500;text-transform:none;}
+#root #main #reviews .feed-toggle {top:10px;right:13px;background:#fff;color:#111;border:1px solid #dedede;border-radius:0;width:32px;height:32px;}
+#root #main #reviews .feed-toggle:is(:hover,:focus-visible) {background:#ffcf00;color:#111;border-color:#ffcf00;}
+#root #main #reviews .feed-window.moving {max-height:min(300px,50svh);overflow-y:auto;mask-image:none;-webkit-mask-image:none;overscroll-behavior-y:contain;}
+#root #main #reviews .review-half {display:flow-root;}
+#root #main #reviews .review-card {min-height:156px;margin:0 0 12px;padding:16px 18px;border:1px solid #dedede;border-left:3px solid #ffcf00;background:#fff;box-shadow:none;transition:border-color .2s,background-color .2s;}
+#root #main #reviews .review-card:hover {border-color:#ffcf00;background:#fffdf1;}
+#root #main #reviews .review-author {display:flex;align-items:center;gap:10px;margin:0 0 8px;}
+#root #main #reviews .review-author b {font-size:16px;font-weight:650;letter-spacing:0;}
+#root #main #reviews .review-avatar {background:#ffcf00;color:#111;width:34px;height:34px;}
+#root #main #reviews .review-quote {margin-left:auto;font-size:40px;line-height:.75;color:#ffcf00;font-family:Georgia,serif;}
+#root #main #reviews .review-card p {font-size:14px;line-height:1.55;margin:8px 0 0;}
+#root #main #reviews .review-card .stars {font-size:16px;letter-spacing:2px;}
+#root #main #reviews .review-feed:not(:has(.moving)) .feed-window {max-height:none;}
+#root .adm .cat-page .cat-head {background:#fff!important;background-image:none!important;min-height:0;}
+#root .adm .cat-page .cat-head::before,#root .adm .cat-page .category-banner {display:none!important;}
+#root .adm .cat-page .cat-head :is(h1,.slot-help) {color:#111!important;}
+@media(max-width:480px){#root #main #reviews .review-feed {padding:12px;}#root #main #reviews .review-card {padding:14px;}}

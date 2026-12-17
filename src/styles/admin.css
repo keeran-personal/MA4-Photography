@@ -1,0 +1,914 @@
+/* =========================================================
+   ADMIN PANEL
+   Uses the same colours, type and buttons as the website (style.css)
+   ========================================================= */
+
+.adm {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Top bar ---------- */
+.adm-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: #ffffffeb;
+  backdrop-filter: blur(10px);
+}
+
+.adm-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--dk);
+  font: 20px/1.1 var(--display);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.adm-logo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--bg);
+  isolation: isolate;
+}
+
+.adm-logo img {
+  filter: contrast(1.25) brightness(1.1);
+  mix-blend-mode: multiply;
+}
+
+.adm-bar-r {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.adm-link {
+  color: var(--tx);
+  font: 500 14px var(--body);
+  letter-spacing: .5px;
+}
+
+.adm-link:hover {
+  color: var(--dk);
+}
+
+.adm-small {
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+.adm-main {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px) 20px 60px;
+}
+
+.adm-lead {
+  color: var(--tx);
+  font-size: 15px;
+}
+
+.adm-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  text-align: left;
+}
+
+.adm-form .btn {
+  width: 100%;
+}
+
+.adm-notice {
+  min-height: 22px;
+  margin: 0 0 16px;
+  color: var(--dk);
+  font-size: 15px;
+}
+
+/* ---------- Server notice ---------- */
+.setup-note {
+  max-width: 680px;
+  margin: 24px auto 0;
+  padding: 26px 28px;
+  border: 2px solid var(--pk);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 36px #ffc8002b;
+  text-align: left;
+}
+
+.setup-note h2 {
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+.setup-note p {
+  margin: 8px 0;
+  color: var(--tx);
+  font-size: 15px;
+}
+
+.setup-note code {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--lp);
+  color: var(--dk);
+  font-size: 14px;
+}
+
+/* ---------- Login ---------- */
+.login-card {
+  max-width: 460px;
+  margin: 40px auto 0;
+  padding: 40px 34px 34px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 24px 50px #ffc80026;
+  text-align: center;
+}
+
+.login-card h1 {
+  margin: 12px 0 10px;
+  font-size: 40px;
+}
+
+/* ---------- Dashboard heading ---------- */
+.adm-head {
+  margin-bottom: 26px;
+}
+
+.adm-head h1 {
+  margin: 10px 0 6px;
+  font-size: clamp(34px, 5vw, 52px);
+}
+
+.adm-head .adm-lead {
+  max-width: 640px;
+}
+
+.warn {
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  border: 1px solid #f0c27b;
+  border-radius: 16px;
+  background: #fff4dc;
+  color: #7a4e00;
+  font-size: 15px;
+}
+
+/* ---------- Passkey box with eye button ---------- */
+.pw {
+  position: relative;
+  min-width: 0;
+}
+
+.pw .inp {
+  padding-right: 56px;
+}
+
+.pw-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-top: -21px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tx);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, transform .15s ease;
+}
+
+.pw-eye:hover {
+  background: var(--lp);
+  color: var(--dk);
+}
+
+.pw-eye:active {
+  transform: scale(.88);
+}
+
+.pw-eye:focus-visible {
+  outline: 2px solid var(--pk);
+  outline-offset: 2px;
+}
+
+.pw-eye svg {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The slash is drawn while the passkey is hidden, and slides away when it is shown */
+.pw-eye-slash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset .35s ease;
+}
+
+.pw-eye-iris {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1);
+}
+
+.pw-eye.is-shown .pw-eye-slash {
+  stroke-dashoffset: 1;
+}
+
+.pw-eye.is-shown .pw-eye-iris {
+  transform: scale(1.25);
+}
+
+/* Show animation: the eye blinks open */
+.pw-eye.is-shown svg {
+  animation: pw-eye-open .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+@keyframes pw-eye-open {
+  0% {
+    transform: scaleY(.15);
+  }
+  45% {
+    transform: scaleY(1.08);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- Category rows (dashboard) ---------- */
+/* Category list: the rows are a div, not a nav, so the site's menu styles never reach them.
+   These are the text settings the list had before, so the desktop look is unchanged. */
+.cat-list {
+  display: grid;
+  gap: 16px;
+  font: 500 15px var(--body);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--tx);
+}
+
+.cat-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 18px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 16px 36px #ffc8001f;
+  color: var(--tx);
+}
+
+.cat-row .slot-ico {
+  grid-row: span 2;
+}
+
+.cat-row-title {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cat-row h2 {
+  font-size: 26px;
+}
+
+.cat-row-count {
+  color: var(--tx);
+  font-size: 14px;
+}
+
+.cat-go {
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: var(--dk);
+  color: #fff;
+  font: 600 13px var(--body);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+/* The hover animation belongs to the button only: the row's title and count do not move */
+.cat-go:hover,
+.cat-row:focus-visible .cat-go {
+  background: var(--pk);
+  color: var(--dk);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #ffc80066;
+}
+
+.cat-prev {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cat-chip {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--lp), #ffdb4d);
+}
+
+.cat-chip img,
+.cat-chip video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cat-chip.vid {
+  display: grid;
+  place-items: center;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+}
+
+.cat-more {
+  color: var(--dk);
+  font: 600 13px var(--body);
+}
+
+.cat-none {
+  color: var(--tx);
+  font-size: 14px;
+}
+
+/* ---------- Category page ---------- */
+.cat-back {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--tx);
+  font: 500 14px var(--body);
+  letter-spacing: .5px;
+}
+
+.cat-back:hover {
+  color: var(--dk);
+}
+
+.cat-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.cat-head h1 {
+  font-size: clamp(32px, 4.5vw, 48px);
+}
+
+.cat-head .slot-help {
+  margin-top: 4px;
+}
+
+/* Upload row: the add button sits on the same left edge as the grid of files below it */
+.cat-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cat-upload-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.cat-upload .slot-note {
+  max-width: 420px;
+  text-align: right;
+}
+
+.slot-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--lp), #fff6cc);
+  font-size: 24px;
+}
+
+.slot-help,
+.slot-note {
+  margin: 0;
+  color: var(--tx);
+  font-size: 13px;
+}
+
+.slot-count {
+  color: var(--dk);
+  font: 600 13px var(--body);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.adm-add {
+  padding: 11px 18px;
+  font-size: 16px;
+}
+
+.adm-add:disabled {
+  opacity: .5;
+  cursor: wait;
+  transform: none;
+  box-shadow: none;
+}
+
+.slot-status {
+  min-height: 22px;
+  margin: 10px 0 18px;
+  color: var(--dk);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Full-page prompt for an empty category */
+.cat-empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 58vh;
+  padding: 40px 24px;
+  border: 2px dashed var(--line);
+  border-radius: 26px;
+  background: #fffdf3;
+  text-align: center;
+}
+
+.cat-empty-ico {
+  width: 84px;
+  height: 84px;
+  font-size: 40px;
+}
+
+.cat-empty h2 {
+  font-size: clamp(30px, 4vw, 42px);
+}
+
+.cat-empty p {
+  max-width: 420px;
+  margin: 0 0 6px;
+  color: var(--tx);
+}
+
+.slot-empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  color: var(--tx);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- Thumbnails: one aligned grid, every photo the same size ---------- */
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+/* Videos get one wide box per row so the clip is easy to recognise */
+.thumbs.is-video {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.thumb {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--lp), #ffdb4d);
+}
+
+.thumb.vid {
+  aspect-ratio: 16 / 9;
+  background: #111;
+}
+
+.thumb img,
+.thumb video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumb.missing {
+  background: #fff;
+  outline: 2px dashed #d93025;
+  outline-offset: -2px;
+}
+
+.thumb-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 14px 14px 52px;
+  color: #b3261e;
+  font: 600 13px/1.4 var(--body);
+  text-align: center;
+}
+
+.thumb-del {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  min-height: 34px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--dk);
+  color: #fff;
+  font: 600 13px var(--body);
+  letter-spacing: .5px;
+  cursor: pointer;
+  box-shadow: 0 6px 14px #11111155;
+}
+
+.thumb-del:hover,
+.thumb-del:focus-visible {
+  background: #d93025;
+  color: #fff;
+}
+
+/* ---------- Passkey card ---------- */
+.pass-card {
+  max-width: none;
+  margin-top: 36px;
+  padding: 30px 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 16px 36px #ffc8001f;
+}
+
+.pass-card h2 {
+  margin-bottom: 4px;
+  font-size: 30px;
+}
+
+@media (max-width: 700px) {
+  .cat-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 16px 18px;
+  }
+
+  .cat-go {
+    display: none;
+  }
+
+  .cat-upload {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cat-upload .slot-note {
+    max-width: none;
+    text-align: left;
+  }
+
+  .cat-empty {
+    min-height: 46vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .login-card {
+    padding: 30px 22px;
+  }
+
+  .login-card h1 {
+    font-size: 34px;
+  }
+
+  .pass-card {
+    padding: 24px 20px;
+  }
+
+  .thumbs {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+/* Desktop: the passkey form lines up in a row: three fields, then the button */
+@media (min-width: 900px) {
+  .pass-card .adm-form {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .pass-card .adm-form .btn,
+  .pass-card .adm-form .note {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Phones (480px and below) ----------
+   The top bar wraps to two rows, buttons and file tiles fill the width, and the
+   category rows and passkey box keep their text on screen. */
+@media (max-width: 480px) {
+  .adm-bar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .adm-brand {
+    gap: 10px;
+    font-size: 17px;
+  }
+
+  .adm-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .adm-bar-r {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .adm-link {
+    font-size: 13px;
+  }
+
+  .adm-small {
+    padding: 9px 14px;
+    font-size: 14px;
+  }
+
+  .adm-main {
+    padding: 20px 14px 48px;
+  }
+
+  .adm-head {
+    margin-bottom: 20px;
+  }
+
+  .adm-head h1 {
+    font-size: clamp(30px, 9.5vw, 40px);
+  }
+
+  .adm-lead {
+    font-size: 14px;
+  }
+
+  .cat-row {
+    gap: 6px 12px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .cat-row .slot-ico,
+  .slot-ico {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+  }
+
+  .cat-row h2 {
+    font-size: 22px;
+  }
+
+  .cat-row-count {
+    font-size: 13px;
+  }
+
+  .cat-prev {
+    gap: 6px;
+  }
+
+  .cat-chip {
+    width: 44px;
+    height: 56px;
+  }
+
+  .cat-head {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .cat-head h1 {
+    font-size: clamp(28px, 9vw, 36px);
+  }
+
+  .cat-back {
+    margin-bottom: 14px;
+  }
+
+  .cat-upload-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .adm-add {
+    width: auto;
+    padding: 11px 16px;
+    font-size: 15px;
+  }
+
+  .cat-empty {
+    min-height: 0;
+    padding: 28px 16px;
+  }
+
+  .cat-empty-ico {
+    width: 68px;
+    height: 68px;
+    font-size: 32px;
+  }
+
+  .cat-empty h2 {
+    font-size: clamp(26px, 8vw, 34px);
+  }
+
+  .thumbs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .thumbs.is-video {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .thumb-del {
+    right: 6px;
+    bottom: 6px;
+    min-height: 30px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .thumb-missing {
+    padding: 10px 10px 46px;
+    font-size: 12px;
+  }
+
+  .login-card {
+    margin-top: 24px;
+    padding: 28px 18px;
+  }
+
+  .login-card h1 {
+    font-size: clamp(28px, 9vw, 34px);
+  }
+
+  .setup-note {
+    margin-top: 18px;
+    padding: 20px 18px;
+  }
+
+  .setup-note h2 {
+    font-size: 26px;
+  }
+
+  .pass-card {
+    margin-top: 28px;
+    padding: 22px 16px;
+    border-radius: 20px;
+  }
+
+  .pass-card h2 {
+    font-size: 26px;
+  }
+
+  .pw .inp {
+    padding-right: 52px;
+  }
+
+  .warn {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+}
+
+/* Small phones (360px and below): tighter spacing so nothing is wider than the screen */
+@media (max-width: 360px) {
+  .adm-main {
+    padding: 16px 12px 40px;
+  }
+
+  .adm-bar {
+    padding: 10px 12px;
+  }
+
+  .adm-brand {
+    font-size: 15px;
+  }
+
+  .adm-logo {
+    width: 32px;
+    height: 32px;
+  }
+
+  .adm-link {
+    font-size: 12px;
+  }
+
+  .thumbs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .pass-card {
+    padding: 20px 14px;
+  }
+
+  .login-card {
+    padding: 24px 14px;
+  }
+}
+
+/* Real video frames are static previews, not autoplaying players. */
+.video-thumb-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  color: #fff;
+  background: #111;
+  text-align: center;
+  font-size: 12px;
+  pointer-events: none;
+}
+.cat-chip .video-thumb-error { font-size: 9px; }
+.thumb.vid .video-thumb-error { padding-bottom: 48px; }
+
+/* Consistent portrait previews and pointer/touch reorder handles */
+.adm .thumbs,.adm .thumbs.is-video { grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.adm .thumb,.adm .thumb.vid { aspect-ratio:4/5; }
+.reorder-help { margin:10px 0 16px; font-size:13px; color:var(--tx); }
+.thumb .drag-handle,.thumb .move-buttons,.thumb .active-hero { position:absolute; z-index:2; }
+.drag-handle { top:6px; left:6px; width:34px; height:34px; border:0; border-radius:9px; background:#151515dd; color:#fff; font-size:22px; line-height:1; touch-action:none; cursor:grab; }
+.drag-handle:active { cursor:grabbing; }
+.move-buttons { bottom:7px; left:6px; display:flex; gap:3px; }
+.move-buttons button { border:0; background:#151515dd; color:#fff; border-radius:7px; width:25px; height:29px; cursor:pointer; }
+.move-buttons button:disabled { opacity:.35; cursor:default; }
+.adm .thumb-del { right:5px; bottom:6px; font-size:11px; padding:6px 8px; min-height:29px; }
+.thumb.dragging { opacity:.55; outline:2px dashed #e7aa00; }
+.thumb.drag-target { outline:3px solid #f5ba00; outline-offset:2px; }
+.active-hero { top:8px; right:6px; background:#ffcf38; color:#222; border-radius:6px; padding:4px 6px; font-size:10px; font-weight:700; }
+@media(max-width:1000px) { .adm .thumbs,.adm .thumbs.is-video {grid-template-columns:repeat(4,minmax(0,1fr));} }
+@media(max-width:700px) { .adm .thumbs,.adm .thumbs.is-video {grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media(max-width:460px) { .adm .thumbs,.adm .thumbs.is-video {grid-template-columns:repeat(2,minmax(0,1fr));} }

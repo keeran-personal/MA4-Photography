@@ -1,0 +1,1251 @@
+/* ============================================================================
+   ENIGMA — HERO
+   Composition reverse-measured from "ACTUAL REFRENCE.jpg" (1536 x 1024 frame).
+   Every geometric value below is expressed in reference pixels and multiplied
+   by --u, so the whole composition scales as one system.
+   No new artwork is generated; all imagery is the supplied asset set.
+   ========================================================================== */
+
+/* ---------- typefaces (self-hosted, latin subset, variable weight) ---------
+   Archivo + Archivo Narrow — SIL Open Font License 1.1, Omnibus-Type.
+   Self-hosted so the entrance never waits on a third-party request and the
+   composition is identical offline.
+   -------------------------------------------------------------------------*/
+
+
+/* ---------- reset ---------- */
+*,*::before,*::after{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{ background:#000; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+img{ display:block; max-width:100%; }
+button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+a{ color:inherit; text-decoration:none; }
+ol{ list-style:none; margin:0; padding:0; }
+p{ margin:0; }
+h1{ margin:0; font-weight:inherit; font-size:inherit; }
+.u-hidden{ position:absolute; width:0; height:0; overflow:hidden; }
+
+/* ---------- design tokens ---------- */
+.edition{
+  /* 1 reference pixel. min() keeps the composition "contained": it scales to
+     whichever axis is tighter, so the vertical rhythm never breaks. */
+  --u: clamp(0.44px, min(0.0651042vw, 0.09765625vh), 2.2px);
+
+  --gut: calc(43 * var(--u));          /* measured left/right gutter        */
+  --accent: #ffcf00;                      /* ENIGMA ink, sampled from reference */
+  --white: #fff;
+
+  /* one family, two axes. 81% width reproduces Archivo Narrow exactly
+     (measured 1750.2px vs 1747.0px on the header string), which is why every
+     size and tracking value below is unchanged.                            */
+  --ff-n: "Archivo", "Arial Narrow", Arial, system-ui, sans-serif;
+  --ff-a: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --wdth-n: 81%;
+
+  /* cinematic easings — no overshoot, no elasticity */
+  --e-atmos: cubic-bezier(.33,0,.15,1);   /* colour emerging from black     */
+  --e-photo: cubic-bezier(.16,1,.3,1);    /* the print developing           */
+  --e-lift : cubic-bezier(.19,1,.22,1);   /* the title being lifted         */
+  --e-fine : cubic-bezier(.22,.61,.36,1); /* editorial text                 */
+  --e-settle:cubic-bezier(.4,0,.2,1);     /* micro settle                   */
+}
+
+/* ============================================================================
+   HERO SHELL
+   ========================================================================== */
+.hero{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  min-height:520px;
+  overflow:hidden;
+  background:#000;
+  isolation:isolate;
+}
+
+/* full-bleed image layers ---------------------------------------------------*/
+/* --px-x / --px-y are written by the pointer-parallax loop after the intro.  */
+.layer{
+  position:absolute; inset:0;
+  transform:translate3d(var(--px-x,0px),var(--px-y,0px),0);
+}
+.layer__in{ position:absolute; inset:0; will-change:transform,opacity; }
+.layer img{ width:100%; height:100%; object-fit:cover; }
+
+.layer--bg{ z-index:1; }
+.layer--bg img{ object-position:center center; transform:scale(1.02); }
+
+.layer--girl{ z-index:2; }
+.girl__frame{
+  position:absolute; inset:0;
+  /* the supplied background breathes through the portrait's shadows,
+     matching the lifted blacks of the reference composite            */
+  opacity:.96;
+}
+.girl__img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:50% 42%;
+  /* measured placement: photo drawn at 102.5% with top-left (-49,-59) in the
+     1536x1024 reference frame (template-match correlation 0.983).            */
+  transform:translate(-1.94%,-4.51%) scale(1.025);
+}
+.girl__img--soft{
+  filter:blur(calc(16 * var(--u)));
+  transform:translate(-1.94%,-4.51%) scale(1.055);
+  opacity:1;
+}
+.girl__img--sharp{ opacity:0; }
+
+
+/* ============================================================================
+   STAGE — 1024u tall, vertically centred, full hero width.
+   Vertical positions come from the stage; horizontal gutters from the edges.
+   ========================================================================== */
+.stage{
+  position:absolute;
+  left:0; right:0; top:50%;
+  height:calc(1024 * var(--u));
+  transform:translateY(-50%) translate3d(var(--px-x,0px),var(--px-y,0px),0);
+  z-index:3;
+  pointer-events:none;
+}
+.stage > *{ pointer-events:auto; }
+
+/* shared type defaults ------------------------------------------------------*/
+.hdr,.bts,.edn,.rail,.copy,.secnav,.foot{
+  font-family:var(--ff-n);
+  font-stretch:var(--wdth-n);
+  color:var(--white);
+  line-height:1;
+}
+/* the elements that use the normal width of the same family */
+.hdr__vol,.copy__body,.copy__date,.secnav__list{ font-stretch:100%; }
+
+/* ---------------------------------------------------------------------------
+   FRAME 07 — HEADER   (cap band y 41 → 53, baseline 53.5)
+   --------------------------------------------------------------------------*/
+.hdr{
+  position:absolute;
+  left:var(--gut); right:var(--gut);
+  top:calc(40.0 * var(--u));
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:baseline;
+}
+.hdr__side--l{ justify-self:start;  }
+.hdr__vol    { justify-self:center; }
+.hdr__side--r{ justify-self:end;    }
+.hdr__side{
+  display:flex;
+  align-items:baseline;
+  gap:calc(48.5 * var(--u));          /* solved: left group ink spans 290u  */
+  font-weight:235;
+  font-size:calc(17.75 * var(--u));
+  letter-spacing:.030em;
+  text-transform:uppercase;
+}
+.hdr__vol{
+  font-family:var(--ff-a);
+  font-weight:700;
+  font-size:calc(17.75 * var(--u));
+  letter-spacing:.058em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.hdr__side--r{ gap:calc(50.6 * var(--u)); }
+/* the logo sits left of the navigation, centred on the header line. It is placed against the
+   header rather than the nav, so the nav's entrance animation does not move it. */
+.hdr__logo{
+  position:absolute; left:0; top:50%;
+  margin-top:calc(-20 * var(--u));
+  width:calc(40 * var(--u)); height:calc(40 * var(--u));
+  border-radius:50%; overflow:hidden;
+}
+.hdr__logo img{ display:block; width:100%; height:100%; object-fit:cover; }
+.hdr__logo:focus-visible{ outline:1px solid currentColor; outline-offset:4px; }
+.hdr__side--l{ padding-left:calc(40 * var(--u) + 24 * var(--u)); }
+
+.link{ position:relative; white-space:nowrap; }
+.link::after{
+  content:""; position:absolute;
+  left:0; right:0; bottom:calc(-6 * var(--u));
+  height:1px; background:currentColor;
+  transform:scaleX(0); transform-origin:left center;
+  transition:transform .5s var(--e-fine);
+}
+.link:hover::after,.link:focus-visible::after{ transform:scaleX(1); }
+
+/* burger — 3 rules, 2u thick, 6u pitch, 24u wide (measured) */
+.burger{
+  display:block;
+  width:calc(24 * var(--u));
+  height:calc(14 * var(--u));
+  position:relative;
+  align-self:center;
+  margin-left:calc(-12.4 * var(--u)); /* measured 43u from MENU, not 53u    */
+}
+.burger span{
+  position:absolute; left:0;
+  width:100%; height:calc(2 * var(--u));
+  background:var(--white);
+  transition:transform .45s var(--e-fine);
+}
+.burger span:nth-child(1){ top:0; }
+.burger span:nth-child(2){ top:calc(6 * var(--u)); }
+.burger span:nth-child(3){ top:calc(12 * var(--u)); }
+.burger:hover span:nth-child(1){ transform:translateX(calc(3 * var(--u))); }
+.burger:hover span:nth-child(3){ transform:translateX(calc(-3 * var(--u))); }
+
+/* ---------------------------------------------------------------------------
+   FRAME 08 — BEHIND THE SCENES   (eyebrow cap-top 210, label cap-top 236)
+   --------------------------------------------------------------------------*/
+.bts{
+  position:absolute;
+  left:var(--gut);
+  top:calc(207.78 * var(--u));
+}
+.bts__eyebrow{
+  font-weight:450;
+  font-size:calc(13.38 * var(--u));
+  letter-spacing:.064em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.92);
+}
+.bts__link{ display:block; margin-top:calc(11.65 * var(--u)); }
+.bts__label{
+  display:block;
+  font-weight:400;
+  font-size:calc(19.2 * var(--u));
+  letter-spacing:.0335em;
+  text-transform:uppercase;
+}
+.bts__rule{
+  display:block;
+  height:1px;
+  margin-top:calc(12.99 * var(--u));
+  background:var(--accent);
+  transform-origin:left center;
+  transition:transform .6s var(--e-fine);
+}
+.bts__link:hover .bts__rule{ transform:scaleX(1.06); }
+.bts__arrow{
+  display:block;
+  width:calc(14 * var(--u));
+  height:calc(14 * var(--u));
+  margin-top:calc(18 * var(--u));
+  overflow:visible;
+  fill:none;
+  stroke:var(--accent);
+  stroke-width:1.6;
+  stroke-linecap:square;
+  transition:transform .5s var(--e-fine);
+}
+.bts__link:hover .bts__arrow{
+  transform:translate(calc(2.5 * var(--u)),calc(-2.5 * var(--u)));
+}
+
+/* ---------------------------------------------------------------------------
+   FRAME 08 — VOLUME / EDITION   (right column, cap-tops 206 and 236)
+   --------------------------------------------------------------------------*/
+.edn{
+  position:absolute;
+  right:var(--gut);
+  top:calc(202.81 * var(--u));
+  text-align:right;
+}
+.edn__l1{
+  font-weight:350;
+  font-size:calc(19.2 * var(--u));
+  letter-spacing:.0525em;
+  text-transform:uppercase;
+}
+.edn__l2{
+  font-weight:350;
+  font-size:calc(17.75 * var(--u));
+  letter-spacing:.0435em;
+  text-transform:uppercase;
+  margin-top:calc(13.04 * var(--u));
+}
+.edn__rule{
+  display:block;
+  width:calc(47 * var(--u));
+  height:1px;
+  margin-top:calc(19.2 * var(--u));
+  margin-left:auto;
+  background:var(--accent);
+}
+
+/* ---------------------------------------------------------------------------
+   FRAME 08 — VERTICAL MILAN RAIL   (axis x 46; rule 389→553, label 571→771,
+   rule 787→836)
+   --------------------------------------------------------------------------*/
+.rail{
+  position:absolute;
+  left:calc(45.75 * var(--u));
+  top:calc(388.5 * var(--u));
+  width:0;
+  height:calc(447.5 * var(--u));
+}
+.rail__in{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;
+  will-change:transform,opacity;
+}
+.rail__rule{
+  width:1px;
+  background:rgba(255,255,255,.60);
+  transform-origin:top center;
+}
+.rail__rule--t{ height:calc(166 * var(--u)); margin-bottom:calc(16.5 * var(--u)); }
+.rail__rule--b{ height:calc(47  * var(--u)); margin-top:calc(17 * var(--u));  }
+.rail__label{
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  position:relative;
+  left:calc(1.2 * var(--u));   /* vertical text sits off-axis inside its box */
+  height:calc(201 * var(--u));
+  font-weight:250;
+  font-size:calc(14.84 * var(--u));
+  letter-spacing:.120em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   FRAME 04 — THE TITLE
+   The supplied TITTLE.jpg placed undistorted, matched to the reference title's
+   horizontal span (glyphs 195 → 1351) with the glyph baseline at y 722.
+   Adjust --title-w alone to re-scale the whole title.
+   --------------------------------------------------------------------------*/
+.title{
+  --title-w: calc(1174.62 * var(--u));   /* image width (glyph span 1157u)   */
+  position:absolute;
+  left:50%;
+  top:calc(404.5 * var(--u));
+  width:var(--title-w);
+  transform:translateX(-50%) translate3d(var(--px-x,0px),var(--px-y,0px),0);
+  z-index:2;
+}
+.title__in{ display:block; will-change:transform,opacity; }
+.title img{
+  width:100%;
+  height:auto;
+  /* red → alpha separation of the supplied asset (see filter in index.html) */
+  filter:url(#enigma-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   FRAMES 05 / 06 — SUPPORTING COPY + DATE
+   --------------------------------------------------------------------------*/
+.copy{
+  position:absolute;
+  left:50%;
+  top:calc(745.06 * var(--u));
+  width:calc(528 * var(--u));   /* holds the reference's 3 line breaks */
+  transform:translateX(-50%);
+  text-align:center;
+}
+.copy__body{
+  font-family:var(--ff-a);
+  font-weight:245;
+  font-size:calc(14.84 * var(--u));
+  line-height:calc(24.5 * var(--u));
+  letter-spacing:.072em;
+  color:var(--white);
+  text-wrap:pretty;
+}
+.copy__date{
+  font-family:var(--ff-a);
+  font-weight:900;                     /* Archivo axis max — the reference
+                                          date is heavier than Archivo goes */
+  font-stretch:95%;                     /* narrow the glyphs, not the spacing,
+                                          so the em dash keeps its air      */
+  font-size:calc(20.65 * var(--u));
+  letter-spacing:.002em;
+  word-spacing:.145em;                  /* keeps air around the em dash */
+  color:var(--accent);
+  margin-top:calc(26.57 * var(--u));
+  white-space:nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   FRAME 09 — SECTION NAVIGATION   (track x 1512.5, y 375→618; dot at y 402)
+   --------------------------------------------------------------------------*/
+.secnav{
+  position:absolute;
+  right:calc(23.5 * var(--u));
+  top:calc(375 * var(--u));
+  height:calc(243 * var(--u));
+}
+.secnav__track{
+  position:absolute;
+  right:0; top:0;
+  width:1px; height:100%;
+  background:rgba(255,255,255,.50);
+  transform-origin:top center;
+}
+.secnav__dot{
+  position:absolute;
+  right:calc(-3.5 * var(--u));
+  top:calc(23 * var(--u));
+  width:calc(8 * var(--u));
+  height:calc(8 * var(--u));
+  border-radius:50%;
+  background:var(--accent);
+}
+.secnav__list{
+  position:absolute;
+  right:calc(18 * var(--u));
+  top:calc(2.07 * var(--u));
+  text-align:right;
+  font-family:var(--ff-a);
+  font-weight:300;
+  font-size:calc(20.65 * var(--u));
+  letter-spacing:.039em;
+}
+.secnav__list li{ height:calc(45 * var(--u)); }
+.secnav__list li:first-child{ height:calc(40 * var(--u)); }
+.secnav__list a{
+  display:block;
+  color:rgba(255,255,255,.9);
+  transition:color .4s var(--e-fine);
+}
+.secnav__list a:hover{ color:var(--white); }
+.secnav__list a[aria-current]{ color:var(--accent); }
+.secnav__list a[aria-current]::after{
+  content:"";
+  display:block;
+  width:calc(24 * var(--u));
+  height:calc(2 * var(--u));
+  margin-top:calc(2.28 * var(--u));
+  margin-left:auto;
+  background:var(--accent);
+  transform-origin:right center;
+}
+
+/* ---------------------------------------------------------------------------
+   FRAME 08 — FOOTER   (cap-top 961)
+   --------------------------------------------------------------------------*/
+.foot{
+  position:absolute;
+  left:var(--gut); right:var(--gut);
+  top:calc(958.30 * var(--u));
+  display:grid;
+  grid-template-columns:1fr;
+  align-items:baseline;
+  font-weight:335;
+  font-size:calc(16.29 * var(--u));
+  letter-spacing:.095em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.foot p{ justify-self:center; }
+
+/* ============================================================================
+   ENTRANCE SEQUENCE — initial (pre-roll) state
+   Every element is parked here before hero.js starts the timeline, so the
+   composition is never seen assembling itself out of order.
+   ========================================================================== */
+[data-state="preload"] .hero,
+[data-state="intro"]   .hero{ background:#000; }
+
+[data-state="preload"] [data-in],
+[data-state="intro"]   [data-in]{ will-change:transform,opacity; }
+
+/* FRAME 00 — pure darkness */
+[data-state="preload"] [data-in="bg"]{ opacity:0; }
+[data-state="preload"] [data-in="girl"]{ opacity:0; }
+[data-state="preload"] [data-in="title"]{ opacity:0; }
+[data-state="preload"] .hdr [data-in],
+[data-state="preload"] [data-in="bts"],
+[data-state="preload"] [data-in="edn"],
+[data-state="preload"] [data-in="rail"],
+[data-state="preload"] [data-in="copy"],
+[data-state="preload"] [data-in="date"],
+[data-state="preload"] [data-in="secnav"],
+[data-state="preload"] .foot [data-in]{ opacity:0; }
+
+/* the rail rules and nav track draw in, so park them collapsed */
+[data-state="preload"] .rail__rule,
+[data-state="preload"] .secnav__track{ transform:scaleY(0); }
+[data-state="preload"] .secnav__dot{ opacity:0; }
+[data-state="preload"] .secnav__list a[aria-current]::after{ transform:scaleX(0); }
+[data-state="preload"] .bts__rule{ transform:scaleX(0); }
+
+/* ---------- reduced motion: no sequence, just the finished composition -----*/
+@media (prefers-reduced-motion:reduce){
+  [data-state] [data-in],
+  [data-state] .rail__rule,
+  [data-state] .secnav__track,
+  [data-state] .secnav__dot,
+  [data-state] .secnav__list a[aria-current]::after,
+  [data-state] .bts__rule{
+    opacity:1 !important;
+    transform:none !important;
+    filter:none !important;
+  }
+  .girl__img--soft{ display:none; }
+  .girl__img--sharp{ opacity:1; }
+  .link::after,.bts__rule,.bts__arrow,.burger span,.secnav__list a{ transition:none; }
+}
+
+/* ============================================================================
+   RESPONSIVE — portrait / narrow.
+   Same assets, same hierarchy, re-flowed so nothing collides.
+   ========================================================================== */
+/* Only genuinely portrait or genuinely narrow viewports get the stack. The
+   contained --u system already handles short desktop windows correctly, and
+   the old 5/4 threshold was catching those too.                             */
+@media (max-aspect-ratio:3/4), (max-width:700px){
+  .edition{ --u: clamp(0.30px, 0.13020833vw, 1.1px); --gut: calc(43 * var(--u)); }
+
+  .stage{ top:0; height:100%; transform:none; }
+
+  /* vertical anchors are percentages here, so the stack cannot collide
+     however short the viewport gets                                        */
+  .hdr{ top:3.5%; }
+  .hdr__side--l{ padding-left:0; }
+  .hdr__side--l .link,
+  .hdr__side--r .link{ display:none; }
+  .hdr__logo{ width:34px; height:34px; margin-top:-17px; }
+  .burger{ margin-left:0; }
+
+  .edn{ top:12%; }
+  .rail{ display:none; }
+
+  /* capped so the title's height tracks the viewport, not just its width */
+  .title{
+    --title-w:min(calc(100% - (2 * var(--gut))), 46vh);
+    left:50%; top:33%;
+    transform:translateX(-50%);
+  }
+
+  .copy{
+    top:52%; bottom:auto;
+    width:calc(100% - (2 * var(--gut)));
+  }
+  .copy__body{ font-size:calc(17 * var(--u)); line-height:calc(28 * var(--u)); }
+  .copy__date{ font-size:calc(23 * var(--u)); margin-top:calc(22 * var(--u)); }
+
+  .bts{ top:auto; bottom:13%; }
+
+  .secnav{ top:auto; bottom:13%; height:calc(180 * var(--u)); }
+  .secnav__list li{ height:calc(33 * var(--u)); }
+  .secnav__list li:first-child{ height:calc(30 * var(--u)); }
+  .secnav__list{ font-size:calc(16 * var(--u)); }
+  .secnav__dot{ top:calc(16 * var(--u)); }
+
+  .foot{
+    top:auto; bottom:3.5%;
+    grid-template-columns:1fr;
+    justify-items:center;
+    gap:calc(14 * var(--u));
+    text-align:center;
+    font-size:calc(15 * var(--u));
+    white-space:normal;
+  }
+  .foot p:nth-child(1),.foot p:nth-child(2),.foot p:nth-child(3){ justify-self:center; }
+}
+
+
+/* ============================================================================
+   ENIGMA — SECTION 02 · OUR SERVICES
+   ---------------------------------------------------------------------------
+   Geometry reverse-fitted from "Section 3 refrence.jpeg" (1536 x 1024 frame).
+
+   The screens ride a WIDE SHALLOW ELLIPSE — semi-axes A 1561 x B 546, so
+   B/A = 0.35. That ratio is the whole composition: the front of the ellipse
+   is long and almost flat, which is why the middle screens sit nearly
+   face-on, while the ends turn away hard, which is why the wings are steeply
+   raked. A circle cannot do both.
+
+       camera (origin)  ....  ellipse centre at z = -1002  ....
+                     the near arc sweeps past at z = -456
+
+   Fitted against the reference, every panel lands within a few px:
+       cx 136/431/766/1052/1282/1441  ->  135/437/757/1053/1287/1439
+   and the yaw that falls out of the tangent, -8deg -> +27deg, is the
+   reference's own rotation gradient. Nothing here is hardcoded per panel.
+
+   3D INTEGRITY: opacity/filter collapses transform-style to flat, so nothing
+   between .folio__stage and .fp is ever faded — depth, reveal and exit all
+   fold into each panel's own --o.
+   ========================================================================== */
+
+.folio{
+  /* 1 reference pixel of the 1536 x 1024 design frame */
+  --fu: clamp(0.40px, min(0.06510417vw, 0.09765625vh), 2.0px);
+  --persp: calc(1412 * var(--fu));
+
+  --accent: #ffcf00;
+
+  position:relative;
+  width:100%;
+  /* tall, so the scroll has distance to push the room through. The view is
+     pinned below, so the visitor still sees one continuous space.        */
+  height:245vh;
+  background:#000;
+  touch-action:pan-y;
+  -webkit-user-select:none; user-select:none;
+}
+.folio__pin{
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100dvh;
+  min-height:520px;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* ---------------------------------------------------------------------------
+   THE ROOM — no walls, only tonal separation, exactly as Sections 01/02
+   --------------------------------------------------------------------------*/
+.folio__wall{
+  position:absolute;
+  left:-10%; top:-10%; width:120%; height:120%;
+  background:
+    radial-gradient(46% 44% at 39% 46%, #0d0b0c 0%, #070607 45%, #000 76%),
+    radial-gradient(30% 34% at 30% 52%, rgba(255,207,0,.16) 0%, rgba(0,0,0,0) 70%);
+  transform:translate3d(var(--wall-x,0px),var(--wall-y,0px),0);
+  z-index:0;
+  opacity:var(--enter,0);
+}
+
+/* the barely-there floor the screens stand on. Almost invisible — it exists
+   only so the panels read as physical objects, per the reference.          */
+.folio__floor{
+  position:absolute;
+  left:0; right:0; bottom:0; height:26%;
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,.020) 0%, rgba(0,0,0,0) 42%),
+    radial-gradient(60% 100% at 40% 0%, rgba(255,207,0,.055) 0%, rgba(0,0,0,0) 70%);
+  z-index:1;
+  pointer-events:none;
+  opacity:var(--enter,0);
+}
+
+/* ---------------------------------------------------------------------------
+   SCENE + STAGE
+   --------------------------------------------------------------------------*/
+.folio__scene{
+  position:absolute; inset:0;
+  perspective:var(--persp);
+  /* the ellipse axis projects at 37.2% of the frame, not the middle — this is
+     the reference's off-centre camera                                       */
+  perspective-origin:var(--cam-x,37.2%) var(--cam-y,50%);
+  z-index:2;
+  opacity:var(--enter,0);
+}
+.folio__stage{
+  position:absolute;
+  left:37.2%; top:50%;
+  width:0; height:0;
+  transform-style:preserve-3d;
+}
+
+/* ---------------------------------------------------------------------------
+   PANEL — a thin physical screen. JS writes --tx --ty --tz --yaw --tilt.
+   --------------------------------------------------------------------------*/
+.fp{
+  position:absolute;
+  left:0; top:0;
+  width:calc(var(--w) * var(--fu));
+  height:calc(var(--h) * var(--fu));
+  margin-left:calc(var(--w) * var(--fu) / -2);
+  margin-top:calc(var(--h) * var(--fu) / -2);
+  transform-style:preserve-3d;
+  transform:
+    translate3d(var(--tx,0px), var(--ty,0px), var(--tz,0px))
+    rotateY(var(--yaw,0deg))
+    rotateX(var(--tilt,0deg));
+  opacity:var(--o,1);
+  will-change:transform;
+}
+
+/* thickness: a slab set back by the panel's depth, so a raked screen shows a
+   real side edge instead of reading as a pasted cut-out                     */
+.fp__slab{
+  position:absolute; inset:0;
+  transform:translateZ(calc(var(--th,3) * var(--fu) * -1));
+  background:#070708;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+}
+/* the soft darkness a near screen throws behind it — a gradient, not a blur */
+.fp__cast{
+  position:absolute;
+  left:-36%; right:-36%; top:-16%; bottom:-34%;
+  transform:translateZ(calc(var(--th,3) * var(--fu) * -11));
+  background:radial-gradient(52% 54% at 50% 56%,
+             rgba(0,0,0,.9) 0%, rgba(0,0,0,.5) 46%, rgba(0,0,0,0) 74%);
+  pointer-events:none;
+}
+
+.fp__face{
+  position:absolute; inset:0;
+  overflow:hidden;
+  background:#0a090a;
+  /* a rim, not a glow */
+  box-shadow:0 0 0 1px rgba(255,255,255,.085),
+             inset 0 1px 0 0 rgba(255,255,255,.05);
+  transition:transform .55s cubic-bezier(.22,.61,.36,1),
+             box-shadow .45s cubic-bezier(.22,.61,.36,1);
+}
+.fp__face img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:var(--op,50% 38%);
+  display:block;
+  -webkit-user-drag:none;
+}
+/* depth veil — what makes a far screen sink into the room rather than fade  */
+.fp__veil{
+  position:absolute; inset:0;
+  background:#000;
+  opacity:var(--v,.4);
+  pointer-events:none;
+  transition:opacity .45s cubic-bezier(.22,.61,.36,1);
+}
+/* PLACEHOLDER TREATMENT — every wash below is dropped the moment a real
+   photograph loads, so your own imagery is never tinted or covered.        */
+.fp[data-placeholder] .fp__wash{ position:absolute; inset:0; pointer-events:none; }
+.fp[data-accent="red"][data-placeholder] .fp__wash{
+  background:linear-gradient(152deg,
+    rgba(255,207,0,1) 0%, rgba(255,207,0,1) 52%, rgba(255,207,0,1) 100%);
+}
+.fp[data-accent="dark"][data-placeholder] .fp__wash{
+  background:linear-gradient(152deg, rgba(20,20,22,1) 0%, rgba(7,7,8,1) 100%);
+}
+.fp[data-accent="none"][data-placeholder] .fp__wash{
+  background:linear-gradient(152deg, rgba(26,26,29,1) 0%, rgba(10,10,11,1) 100%);
+}
+.fp[data-tier="back"][data-placeholder] .fp__wash{
+  background:linear-gradient(160deg, rgba(30,30,34,1) 0%, rgba(9,9,10,1) 100%);
+}
+
+/* the red hairline the reference carries on its accent screens */
+.fp[data-accent="red"] .fp__face{
+  box-shadow:0 0 0 1px rgba(255,207,0,.55),
+             inset 0 1px 0 0 rgba(255,255,255,.06);
+}
+
+/* ---------------------------------------------------------------------------
+   TYPE — printed onto the screen, so it rakes and recedes with it
+   --------------------------------------------------------------------------*/
+.fp__type{
+  position:absolute;
+  left:9%; right:9%; top:9%;
+  font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color:#fff;
+  pointer-events:none;
+}
+.fp__num{
+  display:flex; align-items:center; gap:.55em;
+  font-stretch:100%;
+  font-weight:300;
+  font-size:calc(26 * var(--fu));
+  letter-spacing:.02em;
+  opacity:.94;
+}
+.fp__num::after{
+  content:""; flex:0 0 calc(26 * var(--fu));
+  height:1px; background:rgba(255,255,255,.6);
+}
+.fp__title{
+  margin-top:calc(24 * var(--fu));
+  max-width:40%;                 /* the reference breaks the title to 3 lines */
+  font-stretch:81%;
+  font-weight:600;
+  font-size:calc(42 * var(--fu));
+  line-height:1.02;
+  letter-spacing:.005em;
+  text-transform:uppercase;
+}
+.fp__body{
+  margin-top:calc(18 * var(--fu));
+  font-stretch:100%;
+  font-weight:300;
+  font-size:calc(17 * var(--fu));
+  line-height:1.5;
+  letter-spacing:.012em;
+  color:rgba(255,255,255,.66);
+}
+/* the CTA sits on the panel's own bottom edge */
+.fp__cta{
+  position:absolute;
+  left:9%; right:9%; bottom:7%;
+  display:flex; align-items:center; gap:calc(18 * var(--fu));
+  font-family:"Archivo",Arial,sans-serif;
+  font-stretch:81%;
+  font-weight:400;
+  font-size:calc(19 * var(--fu));
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.9);
+  pointer-events:none;
+}
+.fp__mark{
+  width:calc(46 * var(--fu)); height:calc(46 * var(--fu));
+  border:1px solid rgba(255,255,255,.5);
+  border-radius:50%;
+  display:grid; place-items:center;
+  font-size:calc(19 * var(--fu));
+  letter-spacing:0;
+}
+.fp[data-tier="back"] .fp__type,
+.fp[data-tier="back"] .fp__cta{ display:none; }
+
+/* ---------------------------------------------------------------------------
+   HOVER — the screen steps out of the room. Nothing glows.
+   --------------------------------------------------------------------------*/
+.fp.is-live{ cursor:pointer; }
+.fp.is-live:hover .fp__face{
+  transform:translateZ(calc(13 * var(--fu))) scale(1.012);
+  box-shadow:0 0 0 1px rgba(255,255,255,.2),
+             inset 0 1px 0 0 rgba(255,255,255,.08);
+}
+.fp.is-live:hover .fp__veil{ opacity:calc(var(--v) * .34); }
+.folio.is-hovering .fp.is-live:not(:hover){ opacity:calc(var(--o) * .72); }
+
+/* ---------------------------------------------------------------------------
+   CHROME — the two markers the reference carries, nothing else
+   --------------------------------------------------------------------------*/
+.folio__ui{
+  position:absolute; inset:0;
+  z-index:6;
+  pointer-events:none;
+  opacity:0;
+  font-family:"Archivo",Arial,sans-serif;
+  font-stretch:81%;
+  color:#fff;
+}
+.folio__eyebrow{
+  position:absolute;
+  left:calc(44 * var(--fu)); top:calc(38 * var(--fu));
+  font-size:calc(14 * var(--fu));
+  font-weight:400;
+  letter-spacing:.095em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+.folio__step{
+  position:absolute;
+  right:calc(20 * var(--fu));
+  top:50%;
+  display:grid;
+  gap:calc(18 * var(--fu));
+  transform:translateY(-50%);
+  pointer-events:auto;
+}
+.folio__step button{
+  width:calc(44 * var(--fu)); height:calc(44 * var(--fu));
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:50%;
+  color:rgba(255,255,255,.8);
+  font-size:calc(20 * var(--fu));
+  line-height:1;
+  display:grid; place-items:center;
+  transition:border-color .4s ease, color .4s ease, background .4s ease;
+}
+.folio__step button:hover{
+  border-color:rgba(255,207,0,.9);
+  color:#fff;
+  background:rgba(255,207,0,.14);
+}
+
+/* ---------------------------------------------------------------------------
+   REDUCED MOTION — the installation holds still, fully lit, still explorable
+   --------------------------------------------------------------------------*/
+@media (prefers-reduced-motion:reduce){
+  .folio__scene,.folio__ui,.folio__wall,.folio__floor{ opacity:1; }
+  .fp__face,.fp__veil{ transition:none; }
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE — the installation stays an installation, it only tightens
+   --------------------------------------------------------------------------*/
+@media (max-width:1024px){
+  .folio{ --fu:clamp(0.40px, min(0.08vw, 0.114vh), 2.0px); }
+}
+@media (max-aspect-ratio:3/4), (max-width:700px){
+  .folio{ --fu:clamp(0.38px, min(0.15vw, 0.086vh), 2.0px); }
+  .folio__step{ right:calc(24 * var(--fu)); }
+}
+
+/* ============================================================================
+   ENIGMA — SECTION 03 · OUR PACKAGES
+   ---------------------------------------------------------------------------
+   Composition reverse-measured from "Section 5 refrence.jpg" (1536 x 839):
+
+     active panel x 336->1221, y 114->655  (885 x 541)  ->  centre 50.7%/45.8%
+     edge circle on the right border at (1220, 392)
+     next panel waits at x ~1269, raked away with its left edge nearest
+     rail title lines y 259/336 · description y 439 · controls row y ~552
+     "DRAG TO EXPLORE" at (1164..1234, 680..704), arrows at 1294..1354
+
+   Four photographs live in ONE 3D room at continuous positions derived from
+   the scroll: the active print faces the camera inside the red editorial
+   frame; the queue waits to the right, raked away; spent prints retire to
+   the left and sink back. Scroll is the only motor — idle is still.
+
+   3D INTEGRITY: every 3D participant carries a real box (a 0x0 leaf inside a
+   3D context rasterises its children into a zero-sized texture), no z-index
+   inside the stage, and depth/reveal fold into leaf opacity only.
+   ========================================================================== */
+
+.behind{
+  /* 1 reference pixel of the 1536 x 839 design frame */
+  --bu: clamp(0.40px, min(0.06510417vw, 0.11919vh), 2.0px);
+  --accent: #ffcf00;
+
+  position:relative;
+  width:100%;
+  /* tall: three panel transitions ride the scroll. The view is pinned. */
+  height:360vh;
+  background:#000;
+  touch-action:pan-y;
+  -webkit-user-select:none; user-select:none;
+}
+.behind__pin{
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100dvh;
+  min-height:520px;
+  overflow:hidden;
+  isolation:isolate;
+  cursor:grab;
+}
+.behind.is-dragging .behind__pin{ cursor:grabbing; }
+
+/* ---------------------------------------------------------------------------
+   ROOM — the same near-black tonal separation as every other section
+   --------------------------------------------------------------------------*/
+.behind__wall{
+  position:absolute;
+  left:-10%; top:-10%; width:120%; height:120%;
+  background:
+    radial-gradient(46% 48% at 52% 44%, #0b0a0b 0%, #060506 46%, #000 78%),
+    radial-gradient(30% 34% at 58% 46%, rgba(255,207,0,.10) 0%, rgba(0,0,0,0) 72%);
+  z-index:0;
+  opacity:0;
+  transition:opacity .6s ease;
+}
+
+/* ---------------------------------------------------------------------------
+   LEFT RAIL — 05 · title · text · the drag controls   (screen-anchored)
+   --------------------------------------------------------------------------*/
+.behind__rail{
+  position:absolute;
+  left:calc(55 * var(--bu));
+  top:calc(176 * var(--bu));
+  z-index:6;
+  font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
+  color:#fff;
+  opacity:0;
+  transform:translateY(calc(10 * var(--bu)));
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),
+             transform .55s cubic-bezier(.22,.61,.36,1);
+}
+.behind__num{
+  display:flex; align-items:center; gap:.5em;
+  font-stretch:100%;
+  font-weight:300;
+  font-size:calc(40 * var(--bu));
+  letter-spacing:.01em;
+}
+.behind__num::after{
+  content:""; flex:0 0 calc(36 * var(--bu));
+  height:1px; background:rgba(255,255,255,.6);
+}
+.behind__title{
+  margin-top:calc(36 * var(--bu));
+  font-stretch:81%;
+  font-weight:620;
+  font-size:calc(46 * var(--bu));  /* clears the active print's left edge */
+  line-height:1.3;
+  letter-spacing:.004em;
+  text-transform:uppercase;
+}
+.behind__body{
+  margin-top:calc(40 * var(--bu));
+  font-stretch:100%;
+  font-weight:300;
+  font-size:calc(16.5 * var(--bu));
+  line-height:1.6;
+  color:rgba(255,255,255,.72);
+  max-width:calc(210 * var(--bu));
+}
+/* the drag controls: arrow · hand-in-circle · arrow, exactly as the frame */
+/* 175.2 = the old paragraph's space (40 margin + 3 lines of 26.4) plus the original 56 gap,
+   so the controls stay where they were now that the paragraph is gone. */
+.behind__ctl{
+  margin-top:calc(175.2 * var(--bu));
+  display:flex; align-items:center; gap:calc(34 * var(--bu));
+}
+.behind__ctl button{
+  color:rgba(255,255,255,.85);
+  font-size:calc(24 * var(--bu));
+  line-height:1;
+  transition:color .35s ease, transform .35s ease;
+}
+.behind__ctl button:hover{ color:#fff; transform:translateX(0) scale(1.06); }
+.behind__hand{
+  width:calc(58 * var(--bu)); height:calc(58 * var(--bu));
+  border:1px solid rgba(255,207,0,.85);
+  border-radius:50%;
+  display:grid; place-items:center;
+  color:#fff;
+  box-shadow:0 0 calc(18 * var(--bu)) rgba(255,207,0,.25);
+}
+.behind__hand svg{ width:calc(24 * var(--bu)); height:calc(24 * var(--bu)); }
+
+/* ---------------------------------------------------------------------------
+   SCENE — the studio the prints move through
+   --------------------------------------------------------------------------*/
+.behind__scene{
+  position:absolute; inset:0;
+  perspective:calc(1500 * var(--bu));
+  perspective-origin:calc(50.7% + var(--px,0%)) calc(45.8% + var(--py,0%));
+  z-index:2;
+  opacity:0;
+  transition:opacity .65s ease;
+}
+.behind.is-lit .behind__scene,
+.behind.is-lit .behind__wall,
+.behind.is-lit .behind__rail,
+.behind.is-lit .behind__foot{ opacity:1; transform:none; }
+.behind.is-lit .behind__wall{ opacity:.95; }
+
+.behind__stage{
+  position:absolute;
+  left:50.7%; top:45.8%;
+  width:0; height:0;
+  transform-style:preserve-3d;
+}
+/* subtle whole-room response to the pointer — depth does the rest */
+.behind__rig{
+  position:absolute; left:0; top:0;
+  width:0; height:0;
+  transform-style:preserve-3d;
+  transform:rotateY(var(--ox,0deg)) rotateX(var(--oy,0deg));
+}
+
+/* ---------------------------------------------------------------------------
+   A PRINT — one physical backstage photograph. JS writes its transform.
+   --------------------------------------------------------------------------*/
+.bsp{
+  position:absolute;
+  left:calc(-442.5 * var(--bu)); top:calc(-270.5 * var(--bu));
+  width:calc(885 * var(--bu));  height:calc(541 * var(--bu));
+  transform-style:preserve-3d;
+  opacity:var(--o,1);
+  will-change:transform;
+}
+.bsp__slab{
+  position:absolute; inset:0;
+  transform:translateZ(calc(-4 * var(--bu)));
+  background:#070708;
+  border-radius:calc(12 * var(--bu));
+}
+.bsp__frame{
+  position:absolute; inset:0;
+  overflow:hidden;
+  border-radius:calc(10 * var(--bu));
+  background:#0a090a;
+  border:1px solid rgba(255,255,255,.13);
+  transition:border-color .45s ease,
+             transform .5s cubic-bezier(.22,.61,.36,1),
+             box-shadow .45s ease;
+}
+.bsp__frame img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:var(--op,50% 30%);
+  -webkit-user-drag:none;
+}
+/* depth veil — the darkness of distance */
+.bsp__veil{
+  position:absolute; inset:0;
+  background:#000;
+  opacity:var(--v,.5);
+  pointer-events:none;
+  transition:opacity .3s linear;
+}
+/* placeholder grades — dropped the instant a real photograph loads */
+.bsp__wash{ position:absolute; inset:0; pointer-events:none; }
+.bsp[data-placeholder][data-grade="crimson"] .bsp__wash{
+  background:linear-gradient(140deg, rgba(255,207,0,.62) 0%, rgba(255,207,0,.5) 50%, rgba(18,1,3,.55) 100%);
+  mix-blend-mode:screen;
+}
+.bsp[data-placeholder][data-grade="noir"] .bsp__wash{
+  background:rgba(10,10,11,.25);
+}
+.bsp[data-placeholder][data-grade="noir"] img{ filter:grayscale(1) contrast(1.06); }
+.bsp[data-placeholder][data-grade="eclipse"] img{ filter:grayscale(.5) brightness(.78) contrast(1.15); }
+.bsp[data-placeholder][data-grade="signature"] img{ filter:none; }
+
+/* the red editorial frame arrives with the active print */
+.bsp.is-active .bsp__frame{
+  border-color:rgba(255,207,0,.9);
+  box-shadow:0 0 0 1px rgba(255,207,0,.25),
+             0 calc(30 * var(--bu)) calc(80 * var(--bu)) rgba(0,0,0,.6);
+}
+
+/* hover: the print steps toward the hand */
+.bsp.is-live .bsp__frame{ cursor:pointer; }
+.bsp.is-live:hover .bsp__frame{
+  transform:translateZ(calc(14 * var(--bu))) scale(1.015);
+}
+.bsp.is-live:hover .bsp__veil{ opacity:calc(var(--v) * .4); }
+.behind.is-hovering .bsp.is-live:not(:hover){ opacity:calc(var(--o) * .8); }
+
+/* ---- the editorial text printed on the active photograph ---------------- */
+.bsp__meta{
+  position:absolute;
+  left:calc(45 * var(--bu)); top:calc(78 * var(--bu));
+  max-width:calc(430 * var(--bu));
+  font-family:"Archivo",Arial,sans-serif;
+  color:#fff;
+  opacity:0;
+  transform:translateY(calc(8 * var(--bu)));
+  transition:opacity .45s cubic-bezier(.22,.61,.36,1) .1s,
+             transform .45s cubic-bezier(.22,.61,.36,1) .1s;
+  pointer-events:none;
+}
+.bsp.is-active .bsp__meta{ opacity:1; transform:none; }
+.bsp__look{
+  display:flex; align-items:center; gap:.7em;
+  font-stretch:100%;
+  font-weight:420;
+  font-size:calc(15.5 * var(--bu));
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.9);
+}
+.bsp__look i{ width:calc(26 * var(--bu)); height:1px; background:rgba(255,255,255,.7); font-style:normal; }
+.bsp__name{
+  margin-top:calc(14 * var(--bu));
+  font-stretch:81%;
+  font-weight:620;
+  font-size:calc(52 * var(--bu));
+  line-height:1.04;
+  letter-spacing:.005em;
+  text-transform:uppercase;
+}
+.bsp__body{
+  margin-top:calc(22 * var(--bu));
+  font-stretch:100%;
+  font-weight:300;
+  font-size:calc(16 * var(--bu));
+  line-height:1.55;
+  color:rgba(255,255,255,.85);
+  max-width:calc(230 * var(--bu));
+}
+/* the circular step control riding the active frame's right border */
+.bsp__edge{
+  position:absolute;
+  right:calc(-31 * var(--bu)); top:calc(247 * var(--bu));
+  width:calc(62 * var(--bu)); height:calc(62 * var(--bu));
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  background:rgba(0,0,0,.35);
+  color:#fff;
+  font-size:calc(15 * var(--bu));
+  letter-spacing:.05em;
+  display:grid; place-items:center;
+  opacity:0;
+  transition:opacity .4s ease .15s, border-color .35s ease;
+  pointer-events:none;
+}
+.bsp.is-active .bsp__edge{ opacity:1; pointer-events:auto; }
+.bsp__edge:hover{ border-color:var(--accent); }
+
+/* ---------------------------------------------------------------------------
+   FOOT — continuous 01-04 progress + the drag hint from the reference
+   --------------------------------------------------------------------------*/
+.behind__foot{
+  position:absolute;
+  left:0; right:0; bottom:calc(40 * var(--bu));
+  z-index:6;
+  font-family:"Archivo",Arial,sans-serif;
+  color:#fff;
+  opacity:0;
+  transition:opacity .55s ease .2s;
+  pointer-events:none;
+}
+.behind__prog{
+  position:absolute;
+  left:50%; bottom:0;
+  transform:translateX(-50%);
+  display:flex; gap:calc(46 * var(--bu));
+}
+.behind__prog b{
+  font-stretch:100%;
+  font-weight:400;
+  font-size:calc(13.5 * var(--bu));
+  letter-spacing:.12em;
+  color:rgba(255,255,255,.38);
+  transition:color .35s ease;
+}
+.behind__prog b.is-on{ color:#fff; }
+/* the red dash slides continuously with scroll progress */
+.behind__prog i{
+  position:absolute;
+  left:0; bottom:calc(-9 * var(--bu));
+  width:calc(24 * var(--bu)); height:1px;
+  background:var(--accent);
+  transform:translateX(calc(var(--p,0) * 64.5 * var(--bu)));
+}
+.behind__hint{
+  position:absolute;
+  right:calc(182 * var(--bu)); bottom:0;
+  text-align:right;
+  font-stretch:81%;
+  font-weight:420;
+  font-size:calc(13 * var(--bu));
+  line-height:1.45;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.55);
+}
+.behind__hint ~ .behind__harr{
+  position:absolute;
+  right:calc(66 * var(--bu)); bottom:calc(2 * var(--bu));
+  display:flex; gap:calc(24 * var(--bu));
+  font-size:calc(18 * var(--bu));
+  color:rgba(255,255,255,.8);
+}
+
+/* ---------------------------------------------------------------------------
+   REDUCED MOTION — states land instantly at their scroll positions
+   --------------------------------------------------------------------------*/
+@media (prefers-reduced-motion:reduce){
+  .behind *, .behind *::before, .behind *::after{ transition:none !important; }
+  .behind__scene,.behind__wall,.behind__rail,.behind__foot{ opacity:1; }
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------------------------*/
+@media (max-width:1024px){
+  .behind{ --bu:clamp(0.40px, min(0.075vw, 0.104vh), 2.0px); }
+}
+@media (max-aspect-ratio:3/4), (max-width:700px){
+  .behind{ --bu:clamp(0.30px, min(0.115vw, 0.075vh), 2.0px); }
+  .behind__rail{ left:calc(48 * var(--bu)); top:calc(70 * var(--bu)); }
+  .behind__body{ display:none; }
+  .behind__ctl{ margin-top:calc(56 * var(--bu)); }
+  .behind__stage{ left:50%; top:52%; }
+  .behind__scene{ perspective-origin:calc(50% + var(--px,0%)) 52%; }
+  .behind__hint{ display:none; }
+  .behind__hint ~ .behind__harr{ display:none; }
+}
+

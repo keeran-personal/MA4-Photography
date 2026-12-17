@@ -1,0 +1,17 @@
+.review-feed{position:relative}
+#reviews .feedback-copy{min-width:0}
+#reviews .score{padding-right:46px;min-height:40px}
+#reviews .feed-toggle{position:absolute;top:-53px;right:1px;width:36px;height:36px;border:1px solid #ffffff55;border-radius:50%;display:grid;place-items:center;color:#ffcf00;background:#111;cursor:pointer}
+#reviews .feed-toggle:hover,#reviews .feed-toggle:focus-visible{border-color:#ffcf00}
+#reviews .feed-window.moving{max-height:min(390px,55svh);overflow-y:auto;overflow-anchor:none;scrollbar-width:none;scroll-behavior:auto;mask-image:linear-gradient(black 88%,transparent)}
+#reviews .feed-window.moving::-webkit-scrollbar{display:none}
+#reviews .feed-window:focus-visible{outline:1px solid #ffcf00}
+#reviews .review-card{overflow-wrap:anywhere}
+#reviews .review-card p{white-space:pre-line}
+#main #reviews .review-card.just-posted{animation:review-arrival 3.2s ease both}
+@keyframes review-arrival{
+  0%{opacity:0;transform:translateY(-14px)}
+  18%,70%{opacity:1;transform:none;border-top-color:#ffcf00;box-shadow:inset 0 22px 40px -24px #ffcf0040}
+  100%{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){#main #reviews .review-card.just-posted{animation:none;border-top-color:#ffcf00}}

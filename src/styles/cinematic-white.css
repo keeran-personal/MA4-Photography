@@ -1,0 +1,94 @@
+/* MA4 — daylight cinema. Final palette layer; layout, media and motion stay intact. */
+:root { --light-gold:#785900; --light-shadow:0 14px 36px #29210812; }
+body {background:#fff;}
+/* White aperture loader, with the original curtain and focus animation. */
+.cinema-loader.loader {color:#c79700;}
+.cin-curtain-top {background:radial-gradient(ellipse at 50% 100%,#fff2b4,#fff 65%);}
+.cin-curtain-bottom {background:radial-gradient(ellipse at 50% 0%,#fff2b4,#fff 65%);}
+.cin-loader-frame {border-color:#17171720;}
+.cin-loader-kicker,.cin-loader-caption,.cin-loader-name {color:#161616;}
+.cin-loader-name span {color:var(--light-gold);}
+.cin-loader-progress {background:#e6e2d6;}
+/* The navbar is intentionally left dark with white brand text and menu, as previously requested. The hero and its inherited palette are untouched. */
+/* Each scene keeps its scroll entrance, pointer spotlight, and film strip. */
+:is(#services,#packages,#reviews,#social,#contact,#pg) {background:#fff;color:#414141;--cin-panel:#fff;--cin-ink:#161616;--cin-muted:#565656;--cin-edge:#e5e3dc;--cin-shine:#ffd00026;}
+:is(#services,#reviews,#contact,#social) :is(h2,h3,h4) {color:#161616;}
+:is(#services,#reviews,#contact,#social) h2 .pk {color:#161616;background:linear-gradient(transparent 66%,#ffd000 66% 96%,transparent 96%);}
+:is(#services,#reviews,#contact,#social) .tag {color:var(--light-gold);border-left-color:#ffd000;}
+#social::after {background:repeating-linear-gradient(90deg,#ffd000 0 18px,transparent 18px 27px);}
+#services .svc {background:#fff;color:#414141;border-color:#e5e3dc;box-shadow:var(--light-shadow);}
+#services .svc::before {background:#fffffff0;color:#161616;}
+#services .svc:hover {border-color:#d9ad00;box-shadow:0 22px 40px #29210820,0 0 24px #ffd00030;}
+#services .si::after {background:linear-gradient(transparent,#fff);}
+#services .ico {border-color:#fff;}
+#services .svc h3 {color:#161616;}
+#services .svc p {color:#515151;}
+/* White editorial package cards, with a warm highlight on Premium. */
+#packages .pkg-wrap,#packages .pkg-wrap:nth-child(even) {--pass-accent:#785900;--pass-bg:#fff;--pass-text:#161616;--pass-muted:#545454;--pass-edge:#e5e3dc;--pass-icon:#fff3bd;}
+#packages .pkg-grid .pkg-wrap .pkg-head {color:#161616;background:radial-gradient(ellipse at 95% 0%,#ffd00030,transparent 65%),linear-gradient(145deg,#fff,#fff9e5);}
+#packages .pkg-head::before {border-color:#c9a20030;box-shadow:0 0 0 12px #ffd00010,0 0 0 24px #ffd0000c,0 0 0 36px #ffd00009;}
+#packages .pkg-grid .pkg-wrap .pkg-medal {background:#fff;border-color:#e6d9a4;}
+#packages .pkg-grid .pkg-wrap .pkg h3,#packages .pkg-grid .pkg-wrap .pkg-price {color:#161616;}
+#packages .pkg-grid .pkg-wrap:last-child .pkg-head {background:linear-gradient(135deg,#fff,#fff0a5);border-bottom-color:#ffd000;}
+#packages .pkg-grid .pkg-wrap:nth-child(odd) .pkg-btn {background:#ffd000;color:#161616;border-color:#ffd000;}
+#packages .pkg-grid .pkg-wrap .pkg-btn:hover {background:#fff;color:#161616;border-color:#b98c00;}
+/* Review, contact, social and gallery surfaces. */
+:is(#reviews,#contact) :is(.fbox,.cbox,.rc,.map-card) {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00016,transparent 52%),#fff;color:#414141;border-color:#e5e3dc;box-shadow:var(--light-shadow);}
+:is(#reviews,#contact) :is(.fbox,.cbox) {border-top-color:#ffd000;}
+:is(#reviews,#contact) .inp {background:#fff;color:#161616;border-color:#d9d6ca;}
+:is(#reviews,#contact) .inp::placeholder {color:#707070;}
+:is(#reviews,#contact) :is(.note,.score b,.rc b,.map-link,.map-body p,.review-count) {color:#414141;}
+#reviews .rate button:not(.on),#reviews .stars .off {color:#a0a0a0;}
+#contact .phone-line {background:#fff;border-color:#e5e3dc;border-left-color:#ffd000;}
+#contact .map-link:hover {color:var(--light-gold);}
+#social .sb {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00026,transparent 65%),#fff;color:#161616;border-color:#ddc975;box-shadow:5px 5px 0 #ffd00035;}
+#social .sb:hover {background:#ffd000;color:#161616;}
+#pg .media-grid .media-tile {background:#fff;border-color:#e5e3dc;}
+.media-viewer {color:#161616;}
+.media-viewer::backdrop {background:#fffffff0;}
+.media-caption {color:#414141;}
+.book-modal {background:#ffffffb8;backdrop-filter:blur(6px);}
+.book-modal .book-panel {box-shadow:0 24px 80px #29210830;}
+footer {background:#fff;color:#414141;}
+footer .fbrand b,footer .fsi a,footer .ft-nav a {color:#161616;}
+footer .fbrand span,footer .admin-link,footer .ft-nav a:hover {color:var(--light-gold);}
+footer .fslabel,footer .copy {color:#515151;}
+footer .ft-nav {border-bottom-color:#e5e3dc;}
+/* White admin dashboard: login, passkey, uploads and existing gallery controls. */
+.adm {--bg:#fff;--pk:#ffd000;--lp:#fff3b5;--dk:#161616;--tx:#414141;--line:#e5e3dc;background:#fff;color:var(--tx);}
+.adm::before {background:radial-gradient(ellipse 420px 340px at var(--sx,80%) var(--sy,0px),#ffd00026,transparent 80%),repeating-linear-gradient(90deg,#16161606 0 1px,transparent 1px 90px);}
+.adm header.adm-bar {background:#fffffff2;color:#161616;box-shadow:0 8px 26px #0000000c;}
+.adm .adm-brand,.adm .adm-link {color:#161616;}
+.adm .pk {color:#161616;background:linear-gradient(transparent 66%,#ffd000 66% 96%,transparent 96%);}
+.adm .tag {color:var(--light-gold);}
+.adm .adm-head {border-bottom-color:#e5e3dc;}
+.adm .adm-link:hover,.adm .cat-back:hover {color:var(--light-gold);}
+.adm :is(.login-card,.pass-card,.cat-row,.cat-empty,.cat-upload,.setup-note) {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00018,transparent 56%),#fff;border-color:#e5e3dc;color:#414141;box-shadow:var(--light-shadow);}
+.adm :is(.login-card,.pass-card,.cat-upload) {border-top-color:#ffd000;}
+.adm .cat-row {border-left-color:#ffd000;}
+.adm .cat-row h2 {color:#161616;}
+.adm .cat-row .slot-ico,.adm .cat-head .slot-ico,.adm .cat-empty-ico {box-shadow:0 6px 20px #c8a30022;}
+.adm .cat-chip,.adm .cat-chip.vid {background:#fff7d6;color:#161616;border-color:#e5e3dc;}
+.adm .warn {background:#fff7d6;color:#664700;border-color:#e6c762;}
+.adm .inp {background:#fff;color:#161616;border-color:#d9d6ca;}
+.adm .inp::placeholder {color:#707070;}
+.adm .pw-eye {color:#414141;}
+.adm :is(.note,.slot-status,.adm-notice,.cat-more) {color:#414141;}
+.adm .thumb,.adm .thumb.missing {background:#fff;border-color:#e5e3dc;box-shadow:0 8px 18px #29210812;}
+.adm .thumb-missing {color:#b3261e;}
+.adm .video-thumb-error {background:#fff7d6;color:#414141;}
+.adm .thumb :is(.drag-handle,.move-buttons button,.thumb-del) {background:#fffffff2;color:#161616;border-color:#ddc975;}
+@media(prefers-reduced-motion:reduce) { .adm::before {background:repeating-linear-gradient(90deg,#16161606 0 1px,transparent 1px 90px);} }
+
+/* Legible light surfaces and local accents without changing global hero variables. */
+#packages {background:#fff;}
+#packages .pkg-grid .pkg-wrap .pkg {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00016,transparent 46%),#fff;color:#161616;border-color:#e5e3dc;box-shadow:var(--light-shadow);}
+#packages .pkg-grid .pkg-wrap .pkg h3 .pk {color:var(--light-gold);}
+#packages .pkg-grid .pkg-wrap .pkg-btn {background:#ffd000;color:#161616;border-color:#ffd000;}
+#packages .pkg-grid .pkg-wrap .pkg-btn:hover {background:#fff;color:#161616;border-color:#b98c00;}
+#social .tag {border-left-color:#ffd000;}
+footer .fsi a {background:#fff;border-color:#dfd9c3;}
+footer .fsi a:hover {background:#ffd000;color:#111;}
+footer .admin-link {border-color:#ded9c9;}
+.adm header.adm-bar:not(.on-hero) {background:#fffffff2;}
+.adm .thumb:hover {box-shadow:0 0 0 1px #ffd000,0 12px 24px #2921081c;}

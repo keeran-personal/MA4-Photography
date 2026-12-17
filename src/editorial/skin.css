@@ -1,0 +1,211 @@
+:host{display:block;background:black}
+.edition{font:400 16px/1.15 Archivo,Arial,sans-serif;color:white;background:black}
+.folio{font-size:var(--fu)}
+.looks{font-size:var(--ku)}
+.behind{font-size:var(--bu)}
+.title svg{width:100%;display:block;fill:var(--accent);font:950 306px Archivo,Arial,sans-serif;letter-spacing:-.055em}
+.title text+text{font-size:66px;font-weight:840;letter-spacing:.18em}
+.custom-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6)}
+.book,.reserve{border-bottom:1px solid var(--accent);padding:.5em 0;letter-spacing:.1em;font-weight:650;text-transform:uppercase;transition:color .3s}
+.book:hover,.reserve:hover,.directory a:hover{color:#ffcf00}
+.directory{background:#100e0f;color:white;border:1px solid #403536;padding:38px;width:min(90vw,440px);font:600 23px/2 Archivo,sans-serif;text-transform:uppercase}
+.directory::backdrop{background:#000b;backdrop-filter:blur(8px)}
+.directory button{display:block;margin-left:auto;font-size:32px;line-height:1}
+.directory a{display:block}
+.fp__title{max-width:100%;text-shadow:0 1px 12px #0008}
+.fp__wash{background:linear-gradient(#00000091,transparent 45%,#0009)}
+.fp__cta{font-size:calc(23 * var(--fu))}
+.bsp__frame img{left:45%;width:55%}
+.bsp__wash{background:linear-gradient(90deg,#100e0f 43%,transparent 69%)}
+.bsp__meta{top:9%;width:46%}
+.bsp__look{font-size:calc(19 * var(--bu))}
+.bsp__body{font-size:calc(37 * var(--bu));line-height:1;margin:calc(13 * var(--bu)) 0 calc(25 * var(--bu));color:white;font-weight:560}
+.included,.reserve{font-size:calc(23 * var(--bu));line-height:1.35}
+.included+.included{margin-top:.65em;color:#ddd}
+.reserve{margin-top:.8em;visibility:hidden}
+.is-active .reserve{visibility:visible;pointer-events:auto}
+@media(max-aspect-ratio:3/4),(max-width:700px){
+ .title{top:35%}
+ .copy__body,.hdr__vol,.hdr__side,.bts__label,.edn__l1,.edn__l2{font-size:12px;line-height:1.4}
+ .book{font-size:14px}
+ .burger{min-width:24px;transform:scale(1.6)}
+ .behind{--bu:min(.104vw,.07vh)}
+ .bsp__meta{width:55%;max-width:none;top:6%}
+ .bsp__wash{background:linear-gradient(90deg,#100e0f 45%,#100e0fa8 60%,transparent)}
+ .included,.reserve{font-size:calc(29 * var(--bu));line-height:1.23}
+ .bsp__look{font-size:calc(23 * var(--bu))}
+ .bsp__body{margin-bottom:calc(16 * var(--bu))}
+ .reserve{margin-top:.4em}
+ .behind__ctl button,.folio__step button{min-height:35px;min-width:35px}
+}
+.fp__wash{position:absolute;inset:0;pointer-events:none}
+.bsp:not(.is-active) .bsp__frame img{left:0;width:100%}
+.bsp:not(.is-active) .bsp__wash{opacity:0}
+.bsp__frame img,.bsp__wash{transition:width .5s,left .5s,opacity .5s}
+.book{color:white}
+.folio__step button,.behind__ctl button,.bsp__edge{font-size:clamp(16px,1.35vw,30px)}
+@media(max-aspect-ratio:3/4),(max-width:700px){
+ .folio__step{top:12%;display:flex}
+ .folio__eyebrow{font-size:11px}
+ .behind__title{font-size:clamp(24px,8vw,44px)}
+ .behind__ctl{margin-top:12px}
+ .bsp{height:calc(790 * var(--bu));top:calc(-395 * var(--bu))}
+ .bsp__edge{top:45%;right:-10px;width:30px;height:30px}
+ .bsp__meta{width:58%;top:9%}
+ .bsp__name{font-size:calc(62 * var(--bu))}
+ .bsp__body{font-size:calc(49 * var(--bu));margin-bottom:.65em}
+ .included,.reserve{font-size:calc(34 * var(--bu));line-height:1.3}
+ .reserve{margin-top:.9em}
+ .behind__stage{top:55%}
+ .bsp__wash{background:linear-gradient(90deg,#100e0f 30%,#100e0fcc 60%,transparent)}
+ .looks__link{font-size:11px}
+}
+@media(max-height:650px) and (orientation:portrait){
+ .behind__ctl{position:absolute;left:50vw;top:10px}
+ .behind__title{margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){.bsp__frame img,.bsp__wash{transition:none}}
+.fp[data-tier="back"],.fp:not(.is-live),.bsp:not(.is-live){pointer-events:none}
+.folio__eyebrow{font-weight:600;color:#eee;font-size:clamp(14px,1.35vw,28px)}
+.copy__body{font-size:clamp(13px,calc(18 * var(--u)),26px)}
+@media(min-width:701px){.behind__rail{text-shadow:0 1px 6px #000,0 0 22px #000}}
+.layer--bg img{filter:blur(55px) brightness(.25);transform:scale(1.2)}
+.girl__frame .girl__img{object-position:50% 26%;transform:none;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent 0%,#000 30% 70%,transparent 100%)}
+.girl__frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0009,transparent 20%,transparent 34%,#0008 52%,#000e 86%,#000)}
+.title text+text{fill:white}
+.title svg{filter:drop-shadow(0 3px 16px #0005)}
+.book:hover,.reserve:hover{color:#ffcf00}
+.lkp__img img,.look img{filter:none!important}
+.lkp__img::after,.look__wash{display:none}
+@media(min-aspect-ratio:4/3){
+ .girl__frame .girl__img{left:50%;transform:translateX(-50%);width:min(100vw,116vh);object-position:50% 22%}
+}
+@media(max-aspect-ratio:3/4),(max-width:700px){
+ .girl__frame .girl__img{mask-image:none;object-position:50% 20%}
+ .title{top:41%}
+ .copy{top:59%}
+}
+@media(min-width:701px) and (min-aspect-ratio:3/4){
+ .girl__frame .girl__img{object-position:50% 62%}
+ .title{top:calc(474 * var(--u));--title-w:calc(965 * var(--u))}
+}
+@media(max-aspect-ratio:3/4),(max-width:700px){
+ .girl__frame .girl__img{top:-7%;height:89%;object-position:50% 36%;mask-image:linear-gradient(black 60%,transparent)}
+ .title{top:45%}
+ .copy{top:62%}
+ .copy__date{margin-top:10px}
+}
+.book::after,.reserve::after{content:"";display:inline-block;width:.55em;height:.55em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;margin-left:.6em;transform:rotate(45deg)}
+.folio__step button:disabled{opacity:.28;cursor:default}
+.folio__step button:not(:disabled){color:#ffcf00}
+.bsp__frame{background:#090909}
+.bsp__wash{background:linear-gradient(90deg,#080808 0%,#080808f5 38%,#08080800 72%)}
+.bsp__wash::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,#ffcf0012 0 1px,transparent 1px 9px),radial-gradient(ellipse at 15% 105%,#ffcf0038,transparent 60%);mask-image:linear-gradient(90deg,black,transparent 73%)}
+.bsp__wash::after{content:"";position:absolute;inset:3%;border:1px solid #ffcf0045;clip-path:polygon(0 0,16% 0,16% 20%,0 20%,0 100%,84% 100%,84% 80%,100% 80%,100% 100%,0 100%)}
+.bsp__body,.bsp__look{color:#ffcf00}
+.bsp.is-active .bsp__frame{border-color:#ffcf0077;box-shadow:0 18px 55px #000b}
+.bsp__meta{text-shadow:0 1px 5px #000}
+@media(max-width:740px){
+ .bsp__wash{background:linear-gradient(90deg,#080808 16%,#080808df 57%,transparent 90%)}
+}
+.folio__stage{left:50%}
+.folio__scene{perspective-origin:var(--cam-x,50%) var(--cam-y,50%)}
+
+/* MA4 white edition: the shadow-root scenes need their own palette. */
+:host,.edition,.hero,[data-state="intro"] .hero,.folio,.behind{background:#fff;color:#111}
+.layer--bg img{filter:none;opacity:0}
+.girl__frame .girl__img,.girl__frame .custom-cover{mask-image:none;filter:none}
+.girl__frame::after{display:none}
+.hero .title text+text{fill:#111}
+.hero .title svg{filter:drop-shadow(0 1px 1px #fff)}
+.hero :is(.hdr,.copy,.bts,.edn,.rail,.secnav,.foot){color:#111;--white:#111}
+.hero :is(.hdr__side,.bts__link,.edn,.rail__label,.secnav__list a,.foot){color:#111}
+.hero .hdr__side a,.hero .bts__link,.hero .book,.hero .edn,.hero .secnav__list a,.hero .foot p{background:#fffffff0;padding:.3em .5em}
+.hero .book{background:#ffcf00;color:#111;padding:.8em 1.2em;border:1px solid #111}
+.hero .book:hover{background:#111;color:#ffcf00}
+.hero .burger span{background:#111}
+.directory{background:#fff;color:#111;border:1px solid #ffcf00}
+.directory a:hover{background:#ffcf00;color:#111}
+.folio__wall,.behind__wall{background:#fff}
+.folio__floor{background:linear-gradient(transparent,#ffcf000d)}
+.folio__ui,.folio__eyebrow,.folio__ui *, .behind__rail,.behind__body,.behind__ctl button,.behind__hand,.behind__prog,.behind__prog b,.behind__prog b.is-on{color:#111;text-shadow:none}
+.folio__step button:not(:disabled),.behind__ctl button:hover{color:#111;background:#ffcf00}
+.folio__ui :is(button,a):focus-visible,.behind__rail button:focus-visible{outline:2px solid #111;outline-offset:4px}
+.fp__cast{opacity:.15}
+.fp__face{box-shadow:0 0 0 1px #1112}
+.fp:hover .fp__face{box-shadow:0 0 0 3px #ffcf00}
+.bsp__frame{background:#fff}
+.bsp__wash,.bsp.is-active .bsp__wash{background:linear-gradient(90deg,#fff 0%,#fff 38%,#ffffff00 73%)}
+.bsp__wash::before,.bsp__wash::after{display:none}
+.bsp__meta{color:#111;text-shadow:none}
+.bsp__meta :is(.bsp__name,.bsp__body,.bsp__look,.included,.reserve){color:#111;text-shadow:none}
+.bsp__look i,.behind__num::after{background:#111}
+.bsp__meta .reserve{background:#ffcf00;padding:.5em .65em;border:1px solid #111}
+.bsp__meta .reserve:hover{background:#111;color:#ffcf00}
+.bsp.is-active .bsp__frame{border-color:#ffcf00;box-shadow:0 18px 45px #1112}
+.bsp__edge{background:#ffcf00;color:#111}
+@media(max-width:740px){.bsp__wash,.bsp.is-active .bsp__wash{background:linear-gradient(90deg,#fff 0%,#fffffff2 53%,#ffffff00 92%)}}
+
+.behind__foot,.behind__hint,.behind__hint ~ .behind__harr{color:#111}
+.folio__step button{border-color:#1113}
+.fp.is-live:hover .fp__face{box-shadow:0 0 0 3px #ffcf00}
+.hero .rail__rule,.hero .secnav__track{background:#1114}
+
+/* Bundled hero film: no dark veil, same full-bleed crop at every breakpoint. */
+.girl__frame{opacity:1}
+.home-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:none;pointer-events:none;display:block}
+.home-video[hidden]{display:none}
+.hero .layer--girl{transform:none}
+
+/* Match the main site's square text treatment inside the isolated home scenes. */
+.edition :is(h1,h2,h3,p,.copy,.copy__body,.book,.reserve,.directory,.directory a,.hdr__side a,.bts__link,.edn,.secnav__list a,.foot p,.fp__title,.fp__cta,.bsp__meta,.bsp__name,.bsp__body,.included){border-radius:0}
+.directory a:hover,.hero .hdr__side a:hover,.hero .bts__link:hover,.hero .secnav__list a:hover{background:#ffcf00;color:#111}
+.hero .secnav__list a[aria-current]{background:#ffcf00;color:#111}
+.bsp__slab,.bsp__frame{border-radius:0}
+.bsp__slab{background:#111}
+.bsp__meta .reserve,.hero .book{background:#ffcf00;color:#111;border-radius:0}
+.bsp__meta .reserve:hover,.hero .book:hover{background:#111;color:#ffcf00}
+
+/* Unboxed home typography: no background plates, text outline or decorative border. */
+.hero :is(.title,.title__in,.hdr__side a,.bts__link,.edn,.rail__label,.secnav__list a,.foot p,.bts__eyebrow,.copy__date){background:transparent;border:0;box-shadow:none;text-shadow:none;-webkit-text-stroke:0}
+.hero .title svg,.hero .title svg text{filter:none;stroke:none;stroke-width:0;paint-order:normal}
+.hero .title svg text:first-child{fill:#ffcf00}
+.hero .title svg text+text{fill:#111}
+.hero .bts__eyebrow{color:#111}
+.hero .book{border:0;box-shadow:none;text-shadow:none}
+.hero :is(.bts__rule,.edn__rule,.rail__rule){display:none}
+.hero .hdr__side a:hover,.hero .bts__link:hover,.hero .secnav__list a:hover,.hero .secnav__list a[aria-current]{background:transparent;color:#111;text-decoration:underline;text-decoration-color:#ffcf00;text-underline-offset:.25em}
+.hero :is(a,button):focus-visible{outline:2px solid #ffcf00;outline-offset:4px}
+
+/* Text-only homepage navigation and booking links. No filled hover plates. */
+.hero :is(.hdr__side a,.bts__link,.secnav__list a),.hero .secnav__list a[aria-current],.directory a{background:transparent;color:#111;text-decoration:none;box-shadow:none;border:0}
+.hero .hdr__side .link::after{display:none}
+.hero :is(.hdr__side a,.bts__link,.secnav__list a):is(:hover,:focus-visible),.hero .secnav__list a[aria-current]:hover,.directory a:is(:hover,:focus-visible){background:transparent;color:#ffcf00;text-decoration:none}
+.hero :is(.edn p,.bts__eyebrow,.rail__label,.foot p):hover{color:#ffcf00;background:transparent}
+.hero .title:hover svg text{fill:#ffcf00}
+.hero .book,.bsp__meta .reserve{background:transparent;border:0;border-radius:0;box-shadow:none;color:#111;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;padding:.5em 0}
+.hero .book:is(:hover,:focus-visible),.bsp__meta .reserve:is(:hover,:focus-visible){background:transparent;color:#ffcf00;text-decoration-color:#ffcf00;border:0;box-shadow:none}
+.hero .book::after,.bsp__meta .reserve::after{display:none}
+.bsp__meta .reserve:focus-visible{outline:2px solid #ffcf00;outline-offset:4px}
+
+/* Home text has no outline, border or fill plate; yellow is the only hover change. */
+.hero :is(.title,.title__in,.hdr__side a,.bts__link,.bts__eyebrow,.edn,.edn p,.rail__label,.secnav__list a,.foot p,.copy,.copy__date,.book) {background:transparent!important;border:0!important;box-shadow:none!important;text-shadow:none!important;-webkit-text-stroke:0!important;}
+.hero .title svg text {stroke:none!important;stroke-width:0!important;}
+.hero :is(.hdr__side a,.bts__link,.bts__eyebrow,.edn p,.rail__label,.secnav__list a,.foot p):hover {color:#ffcf00!important;background:transparent!important;text-decoration:none;}
+.hero .hdr__side a[href="#book"],.hero .book,.bsp__meta .reserve {background:transparent!important;color:#111!important;border:0!important;box-shadow:none!important;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:.25em;}
+.hero .hdr__side a[href="#book"]:is(:hover,:focus-visible),.hero .book:is(:hover,:focus-visible),.bsp__meta .reserve:is(:hover,:focus-visible) {color:#ffcf00!important;text-decoration-color:#ffcf00!important;background:transparent!important;}
+.hero .title:hover svg text {fill:#ffcf00!important;}
+.directory a:is(:hover,:focus-visible) {background:transparent!important;color:#ffcf00!important;text-decoration:underline;text-underline-offset:.25em;}
+
+/* Borderless white scenes: remove dark physical rims and outer framing. */
+:host,.edition,.hero,.folio,.behind{background:#fff;border:0;box-shadow:none}
+.fp__slab,.bsp__slab{background:#fff;box-shadow:none;border:0}
+.fp__cast{display:none}
+.fp__face,.fp[data-accent="red"] .fp__face,.bsp__frame,.bsp.is-active .bsp__frame{background:#fff;border:0;box-shadow:none}
+.fp:hover .fp__face,.fp.is-live:hover .fp__face{box-shadow:0 0 0 3px #ffcf00}
+.bsp.is-active:hover .bsp__frame{box-shadow:0 0 0 2px #ffcf00}
+.folio__step button,.behind__ctl button{border-color:transparent}
+.folio__ui :is(button,a):focus-visible,.behind__rail button:focus-visible{outline-color:#ffcf00}
+
+/* The video and its still fallback share the same full-bleed crop. */
+.hero .girl__frame .girl__img,.hero .home-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;transform:none;mask-image:none;filter:none}

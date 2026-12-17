@@ -1,0 +1,148 @@
+/* MA4 CINEMA — Public site scenes and loader; hero and admin refinements are in cinematic-admin-hero.css. */
+.cinema-loader.loader { background: transparent; isolation:isolate; overflow:hidden; color:#ffd000; transition:none; }
+.cin-curtain { position:absolute; left:0; width:100%; height:50.2%; z-index:-1; background:#080808; transition:transform .7s cubic-bezier(.75,0,.2,1); }
+.cin-curtain-top { top:0; background:radial-gradient(ellipse at 50% 100%,#29230b,#080808 65%); }
+.cin-curtain-bottom { bottom:0; background:radial-gradient(ellipse at 50% 0%,#29230b,#080808 65%); }
+.cinema-loader.ld-hide { opacity:1; visibility:visible; pointer-events:none; }
+.cinema-loader.ld-hide .cin-curtain-top { transform:translateY(-102%); }
+.cinema-loader.ld-hide .cin-curtain-bottom { transform:translateY(102%); }
+.cinema-loader.ld-hide :is(.cin-loader-frame,.cin-loader-content) { opacity:0; transform:scale(1.06); transition:opacity .24s,transform .4s; }
+.cin-loader-frame { position:absolute; inset:clamp(18px,5vw,60px); border:1px solid #ffffff18; pointer-events:none; }
+.cin-loader-frame i { position:absolute; width:30px;height:30px; border:solid #ffd000; border-width:0; }
+.cin-loader-frame i:nth-child(1){top:-1px;left:-1px;border-top-width:2px;border-left-width:2px}
+.cin-loader-frame i:nth-child(2){top:-1px;right:-1px;border-top-width:2px;border-right-width:2px}
+.cin-loader-frame i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:2px;border-left-width:2px}
+.cin-loader-frame i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:2px;border-right-width:2px}
+.cin-loader-content { display:grid;justify-items:center;gap:12px;text-align:center;max-width:100%; }
+.cin-loader-kicker,.cin-loader-caption {font:600 10px/1.5 var(--body); letter-spacing:.22em;color:#fff;}
+.cin-loader-kicker i { display:inline-block;width:7px;height:7px;background:#ffd000;border-radius:50%;margin-right:6px;animation:cin-record .9s ease infinite alternate; }
+.cin-lens {width:112px;height:112px; margin:8px;filter:drop-shadow(0 0 18px #ffd00055);animation:cin-lens-in .9s ease both;}
+.cin-lens svg {width:100%;height:100%;}
+.cin-lens-ring {transform-origin:60px 60px;animation:cin-rotate 4s linear infinite;}
+.cin-aperture {transform-origin:60px 60px;animation:cin-aperture 1.5s cubic-bezier(.2,.7,.2,1) both;}
+.cin-loader-name {font:400 clamp(54px,12vw,88px)/.94 var(--display);letter-spacing:.035em;color:white;animation:cin-title .8s .2s both;}
+.cin-loader-name span {display:block;color:#ffd000;font-size:.34em;letter-spacing:.16em;margin-top:10px;}
+.cin-loader-progress {width:min(250px,65vw);height:2px;background:#ffffff30;margin:9px 0;overflow:hidden;}
+.cin-loader-progress i {display:block;width:100%;height:100%;background:#ffd000;transform-origin:left;animation:cin-progress 1.85s ease both;}
+@keyframes cin-progress {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cin-record {to{opacity:.35}}
+@keyframes cin-rotate {to{transform:rotate(360deg)}}
+@keyframes cin-aperture {0%{transform:rotate(-95deg) scale(.45);opacity:.2}65%{transform:rotate(22deg) scale(1.05)}100%{transform:rotate(0) scale(1)}}
+@keyframes cin-lens-in {from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+@keyframes cin-title {from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateX(-16px)}to{opacity:1;clip-path:inset(0);transform:none}}
+/* Alternating cinematic scenes with viewfinder labels and film edges. */
+:is(#services,#packages,#reviews,#social,#contact,#pg) {position:relative;isolation:isolate;overflow-x:clip;--cin-accent:#ffd000;--cin-panel:#fff;--cin-ink:#111;--cin-muted:#575757;--cin-edge:#ddd;--cin-shine:#ffd00025;}
+:is(#services,#packages,#reviews,#social,#contact) {padding-block:clamp(64px,8vw,114px);}
+:is(#services,#reviews,#contact) {background:#101010;color:#ddd;--cin-panel:#191919;--cin-ink:#fff;--cin-muted:#c4c4c4;--cin-edge:#3c3c3c;--cin-shine:#ffd00026;}
+:is(#packages,#pg) {background:#fafafa;color:#3d3d3d;}
+#social {background:#ffd000;color:#111;--cin-edge:#111;--cin-panel:#111;--cin-ink:#fff;--cin-shine:#ffffff30;}
+:is(#services,#packages,#reviews,#social,#contact,#pg)::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 420px 340px at var(--sx,80%) var(--sy,10%),var(--cin-shine),transparent 78%),linear-gradient(90deg,#8881 1px,transparent 1px);background-size:auto,90px 100%;opacity:.65;}
+:is(#services,#packages,#reviews,#social,#contact)::after {content:"";height:4px;position:absolute;top:0;left:0;right:0;background:repeating-linear-gradient(90deg,#ffd000 0 18px,transparent 18px 27px);opacity:.6;pointer-events:none;}
+#social::after {background:repeating-linear-gradient(90deg,#111 0 18px,transparent 18px 27px);}
+:is(#services,#packages,#reviews,#social,#contact,#pg) > .wrap {position:relative;}
+:is(#services,#reviews,#contact) :is(h2,h3,h4) {color:#fff;}
+:is(#services,#reviews,#contact) h2 .pk {color:#ffd000;background:none;}
+:is(#services,#packages,#reviews,#social,#contact,#pg) :is(h2,#pg h1) {font-size:clamp(38px,6vw,76px);letter-spacing:-.015em;line-height:1.08;}
+:is(#services,#packages,#reviews,#social,#contact,#pg) .tag,.book-modal .tag {border-radius:0;background:none;border:0;border-left:3px solid #ffd000;color:inherit;padding:4px 10px;font-size:11px;letter-spacing:.18em;}
+:is(#services,#reviews,#contact) .tag {color:#ffd000;}
+#social .tag {border-color:#111;}
+#social h2 .pk {background:#111;color:#ffd000;padding:0 .12em;}
+:is(#services,#packages,#reviews,#contact,#pg) .btn,.book-modal .btn {background:#ffd000;color:#111;border-radius:8px;border:1px solid #ffd000;box-shadow:none;position:relative;overflow:hidden;}
+:is(#services,#packages,#reviews,#contact,#pg) .btn:hover,.book-modal .btn:hover {background:#111;color:#ffd000;border-color:#ffd000;box-shadow:0 8px 26px #ffd00030;}
+:is(#services,#packages,#reviews,#contact,#pg) .btn::after,.book-modal .btn::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,#ffffff45 50%,transparent 75%);transform:translateX(-120%);pointer-events:none;}
+:is(#services,#packages,#reviews,#contact,#pg) .btn:hover::after,.book-modal .btn:hover::after {animation:cin-sweep .65s ease;}
+@keyframes cin-sweep {to{transform:translateX(120%)}}
+/* Four directional, staggered scroll entrances. */
+:is(#services,#packages,#reviews,#social,#contact,#pg,footer) .rv {--dx:0px;--dy:44px;opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(.97);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s);}
+:is(#services,#packages,#reviews,#social,#contact,#pg,footer) .rv.in,:is(#services,#packages,#reviews,#social,#contact,#pg,footer) .rv:focus-within {opacity:1;transform:none;}
+:is(#services,#packages,#reviews,#social,#contact,#pg,footer) .cin-from-left,#reviews .rw > .rv:first-child,#contact .cn > .rv:first-child {--dx:-48px;--dy:0px;}
+:is(#services,#packages,#reviews,#social,#contact,#pg,footer) .cin-from-top {--dx:0px;--dy:-32px;}
+#reviews .fbox.rv,#contact .cbox.rv {--dx:48px;--dy:0px;}
+:is(#services .sg-item,#packages .pkg-wrap,#pg .media-tile):nth-child(4n+1) {--dx:-42px;--dy:0px;}
+:is(#services .sg-item,#packages .pkg-wrap,#pg .media-tile):nth-child(4n+2) {--dx:0px;--dy:-36px;}
+:is(#services .sg-item,#packages .pkg-wrap,#pg .media-tile):nth-child(4n+3) {--dx:42px;--dy:0px;}
+:is(#services .sg-item,#packages .pkg-wrap,#pg .media-tile):nth-child(4n+4) {--dx:0px;--dy:42px;}
+/* Scene 01 — original cover photos in cinematic, numbered poster cards. */
+#services .sg {counter-reset:scene;gap:16px;}
+#services .sg-item {counter-increment:scene;}
+#services .svc {background:#191919;color:#ddd;border:1px solid #414141;border-radius:12px;box-shadow:0 18px 36px #0005;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .25s,box-shadow .3s;}
+#services .svc::before {content:"0" counter(scene) " / MA4";position:absolute;top:10px;left:10px;z-index:2;background:#090909ce;color:#ffd000;padding:4px 8px;font:600 10px var(--body);letter-spacing:.12em;border-left:2px solid #ffd000;}
+#services .svc::after {inset:0;width:100%;height:100%;transform:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#ffd00024,transparent 58%);opacity:0;pointer-events:none;transition:opacity .3s;}
+#services .svc:hover::after {opacity:1;}
+#services .svc:hover {border-color:#ffd000;box-shadow:0 22px 40px #0008,0 0 24px #ffd00024;transform:perspective(900px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));}
+#services .si {aspect-ratio:4/5;overflow:hidden;}
+#services .si::after {content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#191919);pointer-events:none;}
+#services .ico {width:44px;height:44px;margin:-22px 0 12px 15px;border:2px solid #191919;border-radius:8px;background:#ffd000;font-size:20px;animation:none;}
+#services .sbody {padding:0 15px 18px;}
+#services .svc h3 {font-size:clamp(20px,2.2vw,29px);min-height:2.1em;color:white;}
+#services .svc p {color:#c7c7c7;}
+#services .go {background:#ffd000;color:#111;border-radius:8px;}
+/* Scene 02 — ticket-inspired packages. */
+#packages .pkg-grid {gap:17px;counter-reset:ticket;}
+#packages .pkg-wrap {counter-increment:ticket;min-width:0;}
+#packages .pkg {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00022,transparent 45%),#fff;border-radius:12px;border:1px solid #d8d8d8;padding:26px 20px 20px;box-shadow:0 12px 26px #0000000e;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,border-color .25s,box-shadow .3s;}
+#packages .pkg::before {height:6px;background:repeating-linear-gradient(90deg,#111 0 16px,#ffd000 16px 24px);}
+#packages .pkg::after {content:"0" counter(ticket);position:absolute;top:16px;right:16px;font:36px/1 var(--display);color:#999;pointer-events:none;}
+#packages .pkg:hover {border-color:#c69e00;box-shadow:0 18px 38px #0002;transform:perspective(1000px) translateY(-6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));}
+#packages .pkg-medal {border-radius:10px;width:52px;height:52px;font-size:25px;background:#ffd000;animation:none;}
+#packages .pkg-head {border-bottom:1px dashed #999;}
+#packages .pkg h3 {font-size:clamp(24px,2.4vw,31px);}
+#packages .pkg-price {font-size:clamp(29px,3vw,38px);}
+#packages .pkg-wrap:last-child .pkg {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00022,transparent 45%),#111;color:#eee;border-color:#111;}
+#packages .pkg-wrap:last-child :is(h3,.pkg-price,.pkg-list,.pkg-with) {color:#fff;}
+#packages .pkg-wrap:last-child .pk {color:#ffd000;background:none;}
+#packages .pkg-wrap:last-child .li-ic {background:#333;}
+/* Scene 03 and 05 — review and contact boxes with follow-light surfaces. */
+:is(#reviews,#contact) :is(.fbox,.cbox,.rc,.map-card) {border:1px solid #3b3b3b;border-radius:12px;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00017,transparent 52%),#191919;color:#ddd;box-shadow:0 15px 38px #0005;}
+:is(#reviews,#contact) :is(.fbox,.cbox,.map-card):hover {border-color:#ffd00088;}
+:is(#reviews,#contact) :is(.fbox,.cbox) {position:relative;border-top:3px solid #ffd000;}
+:is(#reviews,#contact) .inp {background:#101010;border:1px solid #444;color:#fff;border-radius:6px;transition:border-color .25s,box-shadow .25s;}
+:is(#reviews,#contact) .inp::placeholder {color:#aaa;}
+:is(#reviews,#contact) .inp:focus {outline:none;border-color:#ffd000;box-shadow:0 0 0 3px #ffd00025;}
+:is(#reviews,#contact) :is(.note,.score b,.rc b,.map-link,.map-body p,.review-count) {color:#eee;}
+#reviews .rate button:not(.on),#reviews .stars .off {color:#666;}
+#reviews .empty-review {border-style:dashed;}
+#reviews .empty-review-icon,#reviews .review-avatar {background:#ffd000;color:#111;}
+#reviews .rating-word {background:#ffd000;color:#111;}
+#contact .phone-line {padding:14px 15px;border:1px solid #444;border-left:3px solid #ffd000;border-radius:7px;background:#191919;transition:transform .3s,border-color .3s;}
+#contact .phone-line:hover {transform:translateX(4px);border-color:#ffd000;}
+#contact .map-link:hover {color:#ffd000;}
+/* Scene 04 — social buttons like black title cards. */
+#social .sb {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00035,transparent 65%),#111;color:white;border-radius:8px;border:1px solid #111;box-shadow:5px 5px 0 #1114;}
+#social .sb:hover {background:#fff;color:#111;transform:translateY(-5px);}
+/* Galleries retain original 6-column desktop grid, 4:5 size and media viewer. */
+#pg .media-grid .media-tile {border-radius:8px;border:1px solid #333;background:#111;box-shadow:0 8px 20px #0002;}
+#pg .media-grid .media-tile:hover {border-color:#ffd000;box-shadow:0 0 0 2px #ffd000,0 12px 24px #0003;}
+#pg .media-grid .media-tile:hover :is(img,video) {scale:1.08;}
+#pg .page-empty {border:1px dashed #aaa;background:white;border-left:4px solid #ffd000;padding:26px;border-radius:8px;}
+#pg .tile-play,.media-viewer .media-close {background:#ffd000;color:#111;border-color:#ffd000;}
+.media-viewer .media-viewer-inner {animation:cin-viewer .35s ease both;}
+@keyframes cin-viewer {from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:none}}
+/* Booking dialogs: cinema ticket reveal, existing form/close logic intact. */
+.book-modal {background:#000b;}
+.book-modal .book-panel {border:1px solid #bbb;border-top:5px solid #ffd000;border-radius:12px;background:#fff;box-shadow:0 24px 80px #0009;animation:cin-book-in .5s cubic-bezier(.16,1,.3,1) both;}
+.book-modal .book-panel.closing {animation:cin-book-out .42s ease both;}
+.book-modal .book-page {animation:cin-page-in .45s ease both;}
+.book-modal .bk-pkg {background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffd00035,transparent 55%),#f6f6f6;border-radius:8px;border-left:3px solid #ffd000;}
+.book-modal .bk-pkg:hover {border-color:#d2aa00;transform:translateX(3px);}
+.book-modal .inp {border-radius:6px;}
+@keyframes cin-book-in {from{opacity:0;transform:translateY(32px) scale(.96);clip-path:inset(0 0 45% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes cin-book-out {to{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes cin-page-in {from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+footer {border-top:4px solid #ffd000;background:#080808;}
+footer .fsi a:is(.fi-ig,.fi-wa,.fi-fb):hover {background:#ffd000;border-color:#ffd000;color:#111;}
+@media(max-width:720px) {
+  #services .sg,#packages .pkg-grid {gap:12px;}
+  #services .sbody {padding:0 12px 15px;}
+  #services .svc h3 {font-size:21px;}
+  :is(#services,#packages,#reviews,#social,#contact,#pg,footer) .rv {--dx:0px;--dy:28px;}
+  #reviews .fbox.rv,#contact .cbox.rv,#reviews .rw > .rv:first-child,#contact .cn > .rv:first-child {--dx:0px;--dy:28px;}
+  #packages .pkg {padding:23px 17px 18px;}
+}
+@media(max-width:380px) {#services .svc h3{font-size:18px;} .cin-loader-caption{letter-spacing:.11em;}}
+@media(prefers-reduced-motion:reduce) {
+  :is(#services,#packages,#reviews,#social,#contact,#pg,footer) .rv {opacity:1;transform:none;}
+  :is(#services .svc,#packages .pkg):hover {transform:none;}
+  .cinema-loader.ld-hide {visibility:hidden;opacity:0;}
+  :is(#services,#packages,#reviews,#contact,#social,#pg)::before {background:linear-gradient(90deg,#8881 1px,transparent 1px);background-size:90px 100%;}
+}

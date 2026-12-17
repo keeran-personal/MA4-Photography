@@ -1,0 +1,28 @@
+/* Booking reminder: a gentle red blink, always readable, with reduced motion support. */
+.booking-album-alert {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin: -7px 0 20px; padding: 12px; border:1px solid #e45a5a;
+  border-radius:12px; background:#fff2f2; color:#b31524;
+  font-size:13px; font-weight:700; line-height:1.5; text-align:left;
+  animation:album-alert-blink 1.7s ease-in-out infinite;
+}
+.booking-alert-icon { flex:none; display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:#ba1728; color:white; font-size:17px; }
+@keyframes album-alert-blink {
+  0%,100% { background:#fff2f2; border-color:#e45a5a; box-shadow:0 0 0 0 #d51d3030; }
+  50% { background:#ffe0e0; border-color:#b31524; box-shadow:0 0 0 4px #d51d3012; }
+}
+.adm-review-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:16px 0; }
+.adm-review-list { display:grid; gap:12px; }
+.adm-review-item { display:flex; align-items:center; justify-content:space-between; gap:18px; border:1px solid #e5e3dc; border-left:3px solid #ffd000; border-radius:14px; background:#fff; padding:16px; }
+.adm-review-copy { min-width:0; overflow-wrap:anywhere; }
+.adm-review-copy b { color:#161616; }
+.adm-review-copy p { margin:5px 0 0; white-space:pre-wrap; }
+.adm-review-stars { color:#a77b00; letter-spacing:2px; }
+.adm-review-stars span { color:#aaa; }
+.adm-review-delete { flex:none; border:1px solid #e5a1a1; background:#fff2f2; color:#b31524; border-radius:9px; padding:10px 13px; font:inherit; font-weight:700; cursor:pointer; transition:background .2s,color .2s; }
+.adm-review-delete:hover:not(:disabled) { background:#b31524; color:white; }
+.adm-review-delete:focus-visible { outline:2px solid #b31524; outline-offset:3px; }
+.adm-review-delete:disabled { opacity:.6; cursor:wait; }
+.adm-review-empty { text-align:center; padding:24px 12px; border:1px dashed #d9d6ca; border-radius:12px; }
+@media (max-width:600px) { .adm-review-item { flex-direction:column; align-items:stretch; gap:12px; } .adm-review-delete { width:100%; } }
+@media (prefers-reduced-motion:reduce) { .booking-album-alert { animation:none; } .adm-review-delete { transition:none; } }

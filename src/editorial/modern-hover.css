@@ -1,0 +1,19 @@
+/* Interactive details inside the editorial shadow root. Keep the scroll-driven
+   camera transforms and text-only booking treatment intact. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .hero :is(.hdr__side a,.bts__link,.secnav__list a,.book,.edn p,.bts__eyebrow,.rail__label,.foot p),.directory a,.bsp__meta .reserve{transition:color .32s ease,text-decoration-color .32s ease}
+  .hero .title svg text{transition:fill .4s ease}
+  .hero .burger span{transition:background-color .25s,scale .3s cubic-bezier(.2,.75,.2,1);transform-origin:right center}
+  .hero .burger:hover span{background:#ffcf00;scale:.78 1}
+  .hero .burger:hover span:nth-child(2){scale:1 1}
+  .fp__face img,.bsp__frame img{transition:scale .7s cubic-bezier(.2,.75,.2,1)}
+  .fp.is-live:is(:hover,:focus-visible) .fp__face img{scale:1.08}
+  .bsp.is-live:is(:hover,:focus-within) .bsp__frame img{scale:1.045}
+  .fp__mark{transition:translate .35s cubic-bezier(.2,.75,.2,1),color .25s}
+  .fp.is-live:is(:hover,:focus-visible) .fp__mark{translate:3px -3px;color:#ffcf00}
+  .fp__cta{transition:color .25s}
+  .fp.is-live:is(:hover,:focus-visible) .fp__cta{color:#ffcf00}
+  .folio__step button:not(:disabled),.behind__ctl button:not(:disabled){transition:scale .3s ease,background-color .3s,color .3s}
+  .folio__step button:not(:disabled):hover,.behind__ctl button:not(:disabled):hover{scale:1.1}
+}
+@media(prefers-reduced-motion:reduce){.fp__face img,.bsp__frame img,.fp__mark,.hero .title svg text,.hero .burger span{transition:none!important;scale:1;translate:none}}

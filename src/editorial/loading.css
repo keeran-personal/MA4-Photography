@@ -1,0 +1,30 @@
+html:has(.ma4-opening[open]){overflow:hidden}
+.ma4-opening{
+  --loaded:0;position:fixed;inset:0;max-width:none;max-height:none;
+  margin:0;border:0;padding:0;width:100%;height:100dvh;color:#111;
+  background:#fff;color-scheme:light;
+  font-family:Archivo,Arial,sans-serif;overflow:hidden;
+  transition:clip-path .46s cubic-bezier(.7,0,.3,1);clip-path:inset(0)
+}
+.ma4-opening[open]{display:grid;place-items:center}
+.ma4-opening::backdrop{background:transparent}
+.ma4-opening[data-phase="leaving"]{clip-path:inset(50% 0)}
+.opening-content{width:min(82vw,420px);text-align:center}
+.opening-lens{width:clamp(116px,min(40vw,24vh),184px);margin:0 auto clamp(20px,4vh,36px);position:relative;aspect-ratio:1;display:grid;place-items:center}
+.opening-lens svg{position:absolute;width:100%;height:100%;fill:none;transform:rotate(-90deg)}
+.opening-ticks{transform-origin:80px 80px;animation:ma4-dial 12s linear infinite}
+.opening-arc{stroke-dashoffset:calc(1 - var(--loaded));transition:stroke-dashoffset .12s linear}
+.opening-lens img{width:72%;height:72%;border-radius:50%;object-fit:contain;animation:logo-focus .75s cubic-bezier(.19,1,.22,1) both}
+.opening-title{font-size:clamp(20px,5vw,31px);font-weight:680;font-stretch:81%;text-transform:uppercase;letter-spacing:.045em;line-height:1.2;color:#111}
+.opening-title strong{font-weight:870;color:#111;background:none;border-bottom:4px solid #ffcf00}
+.opening-caption{margin:16px 0 0;color:#111;font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.opening-meter{display:flex;align-items:center;gap:16px;margin:24px auto 0;width:91%;color:#111;font:650 14px/1.2 Archivo,Arial,sans-serif;font-variant-numeric:tabular-nums}
+.opening-meter>div:last-child{width:4.5ch;text-align:right}
+.opening-track{flex:1;height:4px;background:#e5e5e5;overflow:hidden}
+.opening-track i{display:block;height:100%;background:#ffcf00;transform-origin:left;transform:scaleX(var(--loaded));transition:transform .12s linear}
+@keyframes ma4-dial{to{transform:rotate(360deg)}}
+@keyframes logo-focus{from{filter:blur(9px);opacity:.1;transform:scale(.82)}to{filter:none;opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ma4-opening,.opening-arc,.opening-track i{transition:none}.opening-lens img,.opening-ticks{animation:none}}
+
+/* Keep the requested tagline in its original title case on every screen. */
+.opening-caption{text-transform:none;font-size:clamp(11px,3vw,14px);letter-spacing:.07em;line-height:1.5;text-wrap:balance}
